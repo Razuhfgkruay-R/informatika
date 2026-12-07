@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Latihan Soal PSAS Informatika Kelas XII - PG</title>
+  <style>
+    :root {
+      --bg-base: #e0e5ec;
+      --bg-surface: #e0e5ec;
+      --text-primary: #2d3748;
+      --text-secondary: #5a677d;
+      --accent: #3b6ef6;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --heart: #e11d48;
+      --shadow-light: #ffffff;
+      --shadow-dark: #a3b1c6;
+      --neu-out: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+      --neu-out-sm: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+      --neu-in: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+      --neu-in-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    @media print {
+      body {
+        display: none !important;
+      }
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 18px 24px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Neumorphic Buttons */
+    .neu-btn {
+      border: none;
+      outline: none;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .neu-btn:active,
+    .neu-btn.active {
+      box-shadow: var(--neu-in-sm);
+      transform: translateY(0);
+      color: var(--accent);
+    }
+
+    .neu-btn.primary {
+      color: var(--accent);
+    }
+
+    .neu-btn.success {
+      color: var(--success);
+    }
+
+    .neu-btn.danger {
+      color: var(--danger);
+    }
+
+    .neu-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Mobile Quick Bar */
+    .mobile-toolbar {
+      display: none;
+    }
+
+    /* Layout Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Question Card */
+    .card {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+    }
+
+    /* Question Image Frame */
+    .question-image-box {
+      display: none;
+      margin-bottom: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      text-align: center;
+    }
+
+    .question-image-box.visible {
+      display: block;
+    }
+
+    .question-image-box img {
+      max-width: 240px;
+      max-height: 170px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 10px;
+      display: block;
+      object-fit: contain;
+    }
+
+    .image-fallback-note {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 12px;
+    }
+
+    /* Code Snippet Block */
+    .code-snippet {
+      margin-top: 12px;
+      margin-bottom: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #1e293b;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .question-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 22px;
+      line-height: 1.7;
+    }
+
+    .statement-list {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: var(--neu-in-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .statement-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .statement-roman {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 26px;
+      flex-shrink: 0;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .option-item {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 2px solid transparent;
+      text-align: left;
+      width: 100%;
+    }
+
+    .option-item:hover:not(.locked) {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .option-item.selected {
+      box-shadow: var(--neu-in);
+      border-color: rgba(59, 110, 246, 0.45);
+      color: var(--accent);
+    }
+
+    .option-item.correct {
+      box-shadow: var(--neu-in);
+      border-color: rgba(22, 163, 74, 0.55);
+      color: var(--success);
+    }
+
+    .option-item.wrong {
+      box-shadow: var(--neu-in);
+      border-color: rgba(220, 38, 38, 0.55);
+      color: var(--danger);
+    }
+
+    .option-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter,
+    .option-item.correct .option-letter,
+    .option-item.wrong .option-letter {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .option-label {
+      font-size: 0.94rem;
+      font-weight: 500;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Ready-to-Submit Banner inside Question Card */
+    .finish-prompt {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      border: 1.5px solid rgba(22, 163, 74, 0.4);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .finish-prompt.visible {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .finish-prompt-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      display: none;
+      margin-top: 8px;
+      margin-bottom: 22px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+    }
+
+    .explanation-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .formula-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .explanation-steps {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Card Footer Nav */
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(163, 177, 198, 0.35);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stats-box {
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .stats-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stats-title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close-mobile {
+      display: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .stats-summary {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .nav-num {
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-num:hover {
+      color: var(--accent);
+    }
+
+    .nav-num.current {
+      box-shadow: var(--neu-in-sm);
+      color: var(--accent);
+      border: 1.5px solid rgba(59, 110, 246, 0.5);
+    }
+
+    .nav-num.answered {
+      color: var(--accent);
+      background: #dce4f2;
+    }
+
+    .nav-num.graded-correct {
+      color: var(--success);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .nav-num.graded-wrong {
+      color: var(--danger);
+      box-shadow: var(--neu-in-sm);
+    }
+
+    /* Dedicated Result Screen (Lihat Nilai) */
+    .result-screen {
+      display: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .result-screen.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .grade-predicate {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .result-stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 18px 0 24px;
+    }
+
+    .stat-chip {
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: var(--neu-out-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Welcome & Donation Popup Modal */
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(224, 229, 236, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 9999;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .popup-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-surface);
+      box-shadow: 12px 12px 24px var(--shadow-dark), -12px -12px 24px var(--shadow-light);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .popup-overlay.open .popup-card {
+      transform: scale(1);
+    }
+
+    .popup-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: none;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out-sm);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .popup-close-btn:hover {
+      color: var(--danger);
+    }
+
+    .popup-close-btn:active {
+      box-shadow: var(--neu-in-sm);
+    }
+
+    .popup-badge-love {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in-sm);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      margin-top: 10px;
+    }
+
+    .popup-badge-love svg {
+      color: var(--heart);
+      flex-shrink: 0;
+    }
+
+    .popup-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .popup-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 18px;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-in);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .qr-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 10px;
+    }
+
+    .popup-action-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      border-radius: 14px;
+    }
+
+    /* Security Guard Overlay (Anti-Inspect) */
+    .security-shield {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .security-shield.active {
+      display: flex;
+    }
+
+    .security-box {
+      max-width: 380px;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: var(--bg-surface);
+      box-shadow: var(--neu-out);
+    }
+
+    sup {
+      font-size: 0.72em;
+      line-height: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       MOBILE RESPONSIVE & THUMB-FRIENDLY ERGONOMICS (< 900px)
+       ========================================================= */
+    @media (max-width: 900px) {
+      body {
+        padding: 14px 12px 96px;
+      }
+
+      .header {
+        padding: 14px 16px;
+        border-radius: 18px;
+        margin-bottom: 14px;
+      }
+
+      .brand-icon {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.02rem;
+      }
+
+      .brand-text p {
+        font-size: 0.75rem;
+      }
+
+      .header-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .header-actions .neu-btn {
+        padding: 9px 8px;
+        font-size: 0.76rem;
+        gap: 5px;
+      }
+
+      .mobile-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-out-sm);
+        border-radius: 16px;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+      }
+
+      .mobile-progress-info {
+        flex: 1;
+      }
+
+      .mobile-progress-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        margin-bottom: 5px;
+      }
+
+      .mobile-progress-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--bg-surface);
+        box-shadow: var(--neu-in-sm);
+        overflow: hidden;
+      }
+
+      .mobile-progress-bar-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #3b6ef6, #60a5fa);
+        border-radius: 999px;
+        transition: width 0.3s ease;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+        box-shadow: 6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);
+      }
+
+      .question-text {
+        font-size: 0.96rem;
+        line-height: 1.65;
+        margin-bottom: 18px;
+      }
+
+      .statement-list {
+        font-size: 0.87rem;
+        padding: 12px 13px;
+      }
+
+      .options-list {
+        gap: 11px;
+        margin-bottom: 16px;
+      }
+
+      .option-item {
+        padding: 12px 13px;
+        gap: 11px;
+        border-radius: 13px;
+      }
+
+      .option-item:hover:not(.locked) {
+        transform: none;
+      }
+
+      .option-letter {
+        width: 30px;
+        height: 30px;
+        font-size: 0.82rem;
+        border-radius: 9px;
+      }
+
+      .option-label {
+        font-size: 0.89rem;
+      }
+
+      .card-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 900;
+        background: rgba(224, 229, 236, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid rgba(163, 177, 198, 0.45);
+        box-shadow: 0 -4px 16px rgba(163, 177, 198, 0.35);
+        display: grid;
+        grid-template-columns: 1fr 1.1fr 1.15fr;
+        gap: 8px;
+      }
+
+      .card-footer .neu-btn {
+        padding: 11px 8px;
+        font-size: 0.8rem;
+        border-radius: 12px;
+      }
+
+      .sidebar {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        background: rgba(224, 229, 236, 0.85);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        padding: 16px;
+        justify-content: flex-end;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+
+      .sidebar.mobile-open {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .sidebar .stats-box:first-child {
+        display: none;
+      }
+
+      .sidebar .stats-box:last-child {
+        max-height: 75vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        padding: 20px 16px;
+      }
+
+      .drawer-close-mobile {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.78rem;
+      }
+
+      .nav-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 8px;
+      }
+
+      .nav-num {
+        height: 40px;
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
+  <!-- Security Guard Overlay -->
+  <div class="security-shield" id="securityShield">
+    <div class="security-box">
+      <div class="brand-icon" style="margin: 0 auto 14px; color: var(--danger);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">Akses Inspeksi Dibatasi</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary);">
+        Halaman ini dilindungi oleh sistem keamanan Razuhfgkruay. Tutup panel inspeksi untuk melanjutkan latihan.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pop-up Sambutan & QR Donasi -->
+  <div class="popup-overlay" id="welcomePopup" role="dialog" aria-modal="true" aria-labelledby="popupHeading">
+    <div class="popup-card">
+      <button type="button" class="popup-close-btn" id="btnClosePopup" aria-label="Tutup pop-up">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="popup-badge-love">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Dibuat dengan cinta oleh Razuhfgkruay</span>
+      </div>
+
+      <h2 class="popup-title" id="popupHeading">Dukung Razuhfgkruay</h2>
+      <p class="popup-subtitle">Pindai kode QR di bawah ini jika ingin memberikan sepiring Indomie.</p>
+
+      <div class="qr-frame">
+        <img
+          src="qr-qris.jpeg"
+          alt="QR Code Donasi Razuhfgkruay"
+          draggable="false"
+          onerror="this.style.display='none'; document.getElementById('qrFallbackBox').style.display='flex';"
+        />
+        <div class="qr-fallback" id="qrFallbackBox">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v3h-3"></path>
+            <path d="M14 20h3"></path>
+            <path d="M20 20h.01"></path>
+          </svg>
+          <span>Letakkan file <strong>qr-qris.jpeg</strong> di folder yang sama</span>
+        </div>
+      </div>
+
+      <button type="button" class="neu-btn popup-action-btn" id="btnStartQuiz">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>Mulai Latihan Soal</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="container" id="appRoot">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Latihan PSAS Informatika XII</h1>
+          <p>50 Soal &bull; Algoritma, C/C++, Algoritma Kalimat &amp; Flowchart</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="neu-btn" id="btnOpenDonate" title="Buka QR Donasi & Kredit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M20 14v6h-6"></path>
+          </svg>
+          <span>QR Donasi</span>
+        </button>
+
+        <button type="button" class="neu-btn" id="btnToggleStudy" title="Tampilkan atau sembunyikan kunci & pembahasan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span id="studyBtnLabel">Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn success" id="btnHeaderGrade">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="headerGradeLabel">Lihat Nilai</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Quick Toolbar -->
+    <div class="mobile-toolbar" id="mobileToolbar">
+      <div class="mobile-progress-info">
+        <div class="mobile-progress-top">
+          <span id="mobileAnsweredLabel">0 / 50 Terjawab</span>
+          <span id="mobilePercentLabel">0%</span>
+        </div>
+        <div class="mobile-progress-bar">
+          <div class="mobile-progress-bar-fill" id="mobileProgressFill"></div>
+        </div>
+      </div>
+      <button type="button" class="neu-btn primary" id="btnOpenNavDrawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Nomor</span>
+      </button>
+    </div>
+
+    <!-- Dedicated Result Screen (Lihat Nilai) -->
+    <section class="result-screen" id="resultScreen">
+      <div class="score-circle">
+        <span class="score-value" id="scoreValue">0</span>
+        <span class="score-sub">Nilai Akhir</span>
+      </div>
+      <div class="grade-predicate" id="gradePredicate">Evaluasi Selesai</div>
+      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan Soal</h2>
+      <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
+        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau kunci jawaban beserta pembahasan setiap soal, atau ulangi latihan dengan urutan kelompok soal dan pilihan acak baru.
+      </p>
+
+      <div class="result-stats-row">
+        <div class="stat-chip" style="color: var(--success);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="correctCount">0 Benar</span>
+        </div>
+        <div class="stat-chip" style="color: var(--danger);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          <span id="wrongCount">0 Salah</span>
+        </div>
+        <div class="stat-chip" style="color: var(--warning);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span id="emptyCount">0 Kosong</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="neu-btn primary" id="btnReviewAnswers">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+          <span>Tinjau Jawaban &amp; Pembahasan</span>
+        </button>
+
+        <button type="button" class="neu-btn danger" id="btnResetFromResult">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Ulangi &amp; Acak Soal</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Quiz Content -->
+    <main class="main-grid" id="quizMainGrid">
+      <!-- Question Container -->
+      <section class="card">
+        <div class="question-meta">
+          <span class="badge" id="questionBadge">Soal 1 dari 50</span>
+          <span class="topic-tag" id="questionTopic">Algoritma &amp; Program</span>
+        </div>
+
+        <!-- Question Image Frame (Automatically shown for questions with imgBase) -->
+        <div class="question-image-box" id="questionImageBox">
+          <img id="questionImageEl" src="" alt="Ilustrasi Simbol Flowchart" draggable="false" />
+          <div class="image-fallback-note" id="imageFallbackNote"></div>
+        </div>
+
+        <div class="question-text" id="questionText"></div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- Banner otomatis muncul ketika semua soal terjawab / di soal terakhir -->
+        <div class="finish-prompt" id="finishPrompt">
+          <div class="finish-prompt-text" id="finishPromptText">
+            Semua soal telah dijawab. Siap melihat nilai akhir?
+          </div>
+          <button type="button" class="neu-btn success" id="btnPromptSeeScore">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span>Lihat Nilai Sekarang</span>
+          </button>
+        </div>
+
+        <div class="explanation-box" id="explanationBox">
+          <div class="explanation-header">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>Konsep Kunci &amp; Pembahasan</span>
+          </div>
+          <div class="formula-pill" id="formulaText"></div>
+          <div class="explanation-steps" id="explanationSteps"></div>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="neu-btn" id="btnPrev">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" class="neu-btn primary" id="btnCheckSingle">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Kunci &amp; Bahas</span>
+          </button>
+
+          <button type="button" class="neu-btn" id="btnNext">
+            <span id="btnNextLabel">Selanjutnya</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sidebar Navigator (Drawer on Mobile) -->
+      <aside class="sidebar" id="sidebarDrawer">
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Progres Pengerjaan</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="stats-summary">
+            <span id="answeredLabel">0 / 50 Terjawab</span>
+            <span id="percentLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="stats-box">
+          <div class="stats-title">
+            <div class="stats-title-left">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              <span>Navigasi Nomor Soal</span>
+            </div>
+            <button type="button" class="neu-btn danger drawer-close-mobile" id="btnCloseNavDrawer">
+              <span>Tutup</span>
+            </button>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div style="margin-top: 16px; display: flex; gap: 10px;">
+            <button type="button" class="neu-btn success" id="btnDrawerSeeScore" style="flex: 1;">
+              <span>Lihat Nilai</span>
+            </button>
+            <button type="button" class="neu-btn danger" id="btnDrawerReset" style="flex: 1;">
+              <span>Acak Ulang</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         ANTI-COPY, ANTI-INSPECT & ANTI-DOWNLOAD PROTECTION
+         ========================================================= */
+      document.addEventListener("contextmenu", function (e) {
+        e.preventDefault();
+      });
+
+      ["copy", "cut", "paste", "dragstart", "selectstart"].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          e.preventDefault();
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        const key = (e.key || "").toUpperCase();
+        const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+        if (
+          e.key === "F12" ||
+          (ctrlOrMeta && e.shiftKey && (key === "I" || key === "J" || key === "C" || key === "K")) ||
+          (ctrlOrMeta && (key === "U" || key === "S" || key === "P" || key === "C" || key === "A" || key === "X"))
+        ) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+
+      const shieldEl = document.getElementById("securityShield");
+      function detectDevTools() {
+        const isDesktop = window.innerWidth > 900 && !("ontouchstart" in window);
+        if (!isDesktop) return;
+        const widthDiff = window.outerWidth - window.innerWidth > 170;
+        const heightDiff = window.outerHeight - window.innerHeight > 170;
+        if (widthDiff || heightDiff) {
+          shieldEl.classList.add("active");
+        } else {
+          shieldEl.classList.remove("active");
+        }
+      }
+      window.addEventListener("resize", detectDevTools);
+      setInterval(detectDevTools, 1200);
+
+      /* =========================================================
+         BANK SOAL TERKELOMPOK INFORMATIKA (k = (idx + 7) * 3)
+         ========================================================= */
+      const encodeKey = (idx) => (idx + 7) * 3;
+      const decodeKey = (code) => Math.round(code / 3) - 7;
+
+      const questionGroups = [
+        // KELOMPOK 1: Konsep Algoritma, Program, & Logika Dua Gelas (No. 1–6)
+        {
+          groupId: "algoritma-dasar",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Algoritma & Program",
+              q: "Dalam mempelajari pemrograman komputer, langkah pertama yang harus dipahami adalah konsep algoritma. Pengertian algoritma yang paling tepat adalah ....",
+              options: [
+                "Kumpulan kode angka biner 0 dan 1 yang hanya dapat dibaca oleh perangkat keras komputer secara langsung",
+                "Urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis untuk mendapatkan hasil yang benar",
+                "Aplikasi khusus pada komputer yang berfungsi untuk menerjemahkan bahasa manusia ke dalam bahasa mesin",
+                "Gambar bagan yang menunjukkan hubungan antarperangkat keras seperti monitor, keyboard, dan CPU",
+                "Kumpulan perintah baku dalam bahasa C++ yang wajib ditulis sebelum membuat sebuah aplikasi"
+              ],
+              k: encodeKey(1),
+              formula: "Definisi Algoritma",
+              steps: "Algoritma adalah urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis (atau urutan logis pengambilan keputusan untuk pemecahan masalah). Pilihan lain merujuk pada bahasa mesin, kompiler, diagram perangkat keras, dan sintaks program."
+            },
+            {
+              topic: "Algoritma & Program",
+              q: "Pada pengertian algoritma disebutkan bahwa langkah-langkah penyelesaian masalah harus bersifat <em>\"logis\"</em>. Arti kata <em>\"logis\"</em> dalam konteks penyusunan algoritma tersebut adalah ....",
+              options: [
+                "Langkah yang disusun harus menggunakan rumus matematika tingkat tinggi dan istilah bahasa Inggris",
+                "Proses pengerjaannya harus bisa diselesaikan oleh komputer dalam waktu kurang dari satu detik",
+                "Langkah-langkah tersebut harus benar dan masuk akal sesuai dengan logika manusia serta memberikan hasil yang tepat",
+                "Penulisannya wajib menggunakan aplikasi Dev C++ agar tidak terjadi kesalahan sistem",
+                "Setiap penyelesaian masalah harus selalu menggunakan minimal tiga wadah cadangan"
+              ],
+              k: encodeKey(2),
+              formula: "Makna Kata 'Logis' dalam Algoritma",
+              steps: "Kata <em>\"logis\"</em> dalam definisi algoritma bermakna bahwa langkah-langkah yang disusun harus benar sesuai dengan logika/akal sehat manusia dan mampu memberikan hasil yang benar/tepat untuk menyelesaikan masalah."
+            },
+            {
+              topic: "Algoritma & Program",
+              q: "Setelah menyusun algoritma, langkah selanjutnya adalah menuangkannya ke dalam bentuk program. Perbedaan mendasar antara <em>algoritma</em> dan <em>program</em> adalah ....",
+              options: [
+                "Algoritma hanya bisa digunakan untuk menghitung rumus matematika, sedangkan program untuk membuat gambar",
+                "Algoritma merupakan urutan langkah logis pemecahan masalah, sedangkan program adalah perwujudan algoritma yang ditulis dalam bahasa pemrograman tertentu",
+                "Algoritma ditulis menggunakan aplikasi Dev C++, sedangkan program ditulis di atas kertas menggunakan bahasa sehari-hari",
+                "Algoritma menggunakan simbol diagram alir, sedangkan program hanya menggunakan angka biner 0 dan 1",
+                "Algoritma dan program memiliki pengertian yang sama persis tanpa ada perbedaan bentuk"
+              ],
+              k: encodeKey(1),
+              formula: "Perbedaan Algoritma vs. Program",
+              steps: "Algoritma masih berupa konsep urutan langkah pemecahan masalah (bisa ditulis dengan kalimat atau diagram), sedangkan <strong>program</strong> adalah perwujudan atau implementasi nyata dari algoritma tersebut yang sudah ditulis menggunakan bahasa pemrograman tertentu seperti C++."
+            },
+            {
+              topic: "Logika Algoritma (Dua Gelas)",
+              q: "Perhatikan studi kasus logika berikut: Terdapat dua buah gelas, di mana Gelas pertama berisi <strong>teh</strong> dan Gelas kedua berisi <strong>kopi</strong>. Jika kita ingin menukar isi kedua gelas tersebut sehingga Gelas pertama berisi kopi dan Gelas kedua berisi teh, kita memerlukan satu gelas tambahan bernama Gelas X. Fungsi utama Gelas X dalam proses penukaran tersebut adalah sebagai ....",
+              options: [
+                "Wadah untuk mencampurkan teh dan kopi terlebih dahulu sebelum dipisahkan kembali",
+                "Alat ukur untuk memastikan takaran air teh dan air kopi memiliki volume yang sama",
+                "Tempat penyimpanan sementara (<em>temporary</em>) agar isi kedua gelas tidak tercampur saat dipindahkan",
+                "Wadah permanen yang akan menyimpan minuman kopi setelah seluruh proses selesai",
+                "Pengganti gelas teh yang sudah tidak digunakan lagi pada akhir langkah algoritma"
+              ],
+              k: encodeKey(2),
+              formula: "Logika Pertukaran Nilai (Swapping & Temporary)",
+              steps: "Dalam logika pemrograman, pertukaran dua nilai (<em>swapping</em>) membutuhkan satu variabel/tempat penyimpanan sementara (<em>temporary</em>). Pada kasus gelas teh dan kopi, Gelas X berfungsi menampung salah satu cairan sementara waktu agar teh dan kopi tidak tercampur saat dipindahkan."
+            },
+            {
+              topic: "Logika Algoritma (Dua Gelas)",
+              q: "Agar isi gelas <strong>teh</strong> dan gelas <strong>kopi</strong> dapat tertukar dengan benar menggunakan gelas cadangan <strong>X</strong>, urutan langkah logis yang harus dilakukan secara berurutan adalah ....",
+              options: [
+                "Siapkan gelas X &rarr; tuangkan kopi ke gelas teh &rarr; tuangkan teh ke gelas X &rarr; tuangkan isi gelas X ke gelas kopi",
+                "Siapkan gelas X &rarr; tuangkan teh ke gelas X &rarr; tuangkan kopi ke gelas teh &rarr; tuangkan gelas X yang berisi teh ke gelas kopi",
+                "Tuangkan teh ke gelas kopi &rarr; siapkan gelas X &rarr; tuangkan kopi ke gelas X &rarr; tuangkan isi gelas X ke gelas teh",
+                "Tuangkan kopi ke gelas X &rarr; tuangkan teh ke gelas X &rarr; siapkan gelas tambahan Y &rarr; pisahkan teh dan kopi",
+                "Siapkan gelas X &rarr; tuangkan teh ke gelas X &rarr; tuangkan isi gelas X ke gelas kopi &rarr; tuangkan kopi ke gelas teh"
+              ],
+              k: encodeKey(1),
+              formula: "Urutan Langkah Penukaran Isi Dua Gelas",
+              steps: "Urutan yang benar sesuai ilustrasi adalah: (1) Siapkan gelas cadangan X dalam keadaan kosong, (2) Tuangkan gelas berisi teh ke gelas X (sehingga gelas teh kosong), (3) Tuangkan gelas berisi kopi ke gelas teh yang sudah kosong (sehingga gelas kopi kosong), (4) Tuangkan gelas X yang berisi teh ke gelas kopi."
+            },
+            {
+              topic: "Logika Algoritma (Dua Gelas)",
+              q: "Apabila seseorang mencoba menukar isi gelas teh dan gelas kopi secara langsung tanpa menggunakan gelas cadangan X (langsung menuangkan teh ke gelas kopi), kesalahan logika yang terjadi pada proses tersebut adalah ....",
+              options: [
+                "Urutan langkah menjadi terlalu panjang sehingga memakan waktu lama",
+                "Kedua cairan akan tercampur dan nilai asli di dalam gelas kopi menjadi rusak atau hilang",
+                "Gelas teh akan pecah karena tidak memiliki ruang penyimpanan sementara",
+                "Algoritma tidak memiliki langkah penutup (<em>selesai</em>) yang jelas",
+                "Kedua gelas akan menjadi kosong secara bersamaan di akhir proses"
+              ],
+              k: encodeKey(1),
+              formula: "Dampak Penimpaan Nilai Tanpa Variabel Cadangan",
+              steps: "Jika tidak memakai wadah cadangan X dan langsung menuangkan teh ke gelas kopi, kedua minuman akan tercampur. Dalam pemrograman, hal ini sama dengan menimpa (<em>overwrite</em>) isi variabel sehingga data aslinya hilang/rusak."
+            }
+          ]
+        },
+
+        // KELOMPOK 2: Klasifikasi Bahasa Pemrograman & C/C++ (No. 7–17)
+        {
+          groupId: "bahasa-pemrograman-cpp",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Berdasarkan tingkat kedekatan bahasanya dengan mesin komputer atau manusia, klasifikasi bahasa pemrograman dibagi menjadi dua kelompok utama, yaitu ....",
+              options: [
+                "<em>Low-level language</em> (bahasa tingkat rendah) dan <em>high-level language</em> (bahasa tingkat tinggi)",
+                "<em>Visual language</em> (bahasa visual) dan <em>audio language</em> (bahasa suara)",
+                "<em>Simple language</em> (bahasa sederhana) dan <em>complex language</em> (bahasa rumit)",
+                "<em>Hardware language</em> (bahasa perangkat keras) dan <em>software language</em> (bahasa perangkat lunak)",
+                "<em>Natural language</em> (bahasa alami) dan <em>foreign language</em> (bahasa asing)"
+              ],
+              k: encodeKey(0),
+              formula: "Klasifikasi Bahasa Pemrograman",
+              steps: "Berdasarkan orientasinya, bahasa pemrograman diklasifikasikan menjadi dua tingkat utama: <em>Low-Level Language</em> (bahasa tingkat rendah yang dekat dengan mesin) dan <em>High-Level Language</em> (bahasa tingkat tinggi yang dekat dengan bahasa manusia)."
+            },
+            {
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Bahasa pemrograman tingkat rendah (<em>low-level language</em>) memiliki ciri khas utama dalam cara kerjanya, yaitu ....",
+              options: [
+                "Menggunakan kosakata bahasa Inggris sehari-hari sehingga sangat mudah dipahami oleh manusia",
+                "Berorientasi kepada mesin dan menggunakan kode biner yang hanya mengenal angka 0 dan 1",
+                "Membutuhkan waktu eksekusi paling lambat dibandingkan bahasa pemrograman lainnya",
+                "Hanya bisa digunakan untuk membuat tampilan grafis dan animasi pada halaman web",
+                "Tidak dapat dijalankan pada komputer modern karena sudah tidak mengenal sistem biner"
+              ],
+              k: encodeKey(1),
+              formula: "Ciri Low-Level Language (Bahasa Mesin)",
+              steps: "<em>Low-level language</em> atau bahasa mesin (<em>machine language</em>) berorientasi langsung kepada perangkat keras mesin komputer dan hanya menggunakan kode biner yang terdiri atas angka <code>0</code> dan <code>1</code>."
+            },
+            {
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Alasan utama mengapa program yang ditulis menggunakan <em>low-level language</em> (bahasa mesin) dapat dieksekusi dengan sangat cepat oleh komputer adalah karena ....",
+              options: [
+                "Struktur kalimatnya sudah menggunakan bahasa Indonesia yang baku dan singkat",
+                "Kodenya berorientasi langsung kepada mesin dalam bentuk kode biner sehingga tidak perlu diterjemahkan lagi secara rumit",
+                "Ukuran file programnya selalu lebih besar daripada program tingkat tinggi",
+                "Program tersebut otomatis memperbaiki kesalahannya sendiri tanpa bantuan programmer",
+                "Setiap perintahnya hanya terdiri atas satu huruf kapital dari tabel ASCII"
+              ],
+              k: encodeKey(1),
+              formula: "Kecepatan Eksekusi Low-Level Language",
+              steps: "Karena <em>low-level language</em> sudah menggunakan kode biner yang langsung dipahami oleh prosesor mesin tanpa melalui lapisan penerjemahan yang panjang, eksekusi programnya berjalan sangat cepat."
+            },
+            {
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Dalam tabel kode biner (<em>binary code</em>) yang dipelajari pada materi bahasa tingkat rendah, setiap karakter huruf memiliki kode biner 8-bit masing-masing. Jika huruf kapital <code>'A'</code> memiliki kode biner <code>01000001</code> dan <code>'B'</code> adalah <code>01000010</code>, maka kode biner untuk huruf kapital <code>'C'</code> adalah ....",
+              options: [
+                "<code>01000011</code>",
+                "<code>01000100</code>",
+                "<code>01000101</code>",
+                "<code>01100011</code>",
+                "<code>00110011</code>"
+              ],
+              k: encodeKey(0),
+              formula: "Representasi Kode Biner Karakter ASCII",
+              steps: "Mengacu pada tabel kode biner ASCII, urutan kode biner huruf kapital bertambah 1 nilai biner secara berurutan: <code>A = 01000001</code>, <code>B = 01000010</code>, dan <code>C = 01000011</code> (sedangkan <code>01100011</code> adalah untuk huruf kecil <code>'c'</code>)."
+            },
+            {
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Berbeda dengan bahasa tingkat rendah, bahasa pemrograman tingkat tinggi (<em>high-level language</em>) dirancang agar lebih ramah bagi pembuat program karena ....",
+              options: [
+                "Hanya menggunakan kombinasi angka 0 dan 1 pada setiap baris kodenya",
+                "Berorientasi langsung pada komponen fisik prosesor dan memori komputer",
+                "Berorientasi kepada bahasa manusia sehingga struktur perintahnya mudah dibaca dan dipahami",
+                "Tidak membutuhkan aplikasi apa pun untuk menulis maupun menjalankan programnya",
+                "Hanya dapat digunakan untuk menyelesaikan perhitungan penjumlahan sederhana"
+              ],
+              k: encodeKey(2),
+              formula: "Ciri High-Level Language",
+              steps: "<em>High-level language</em> (bahasa tingkat tinggi) berorientasi kepada bahasa manusia (menggunakan kata-kata bahasa Inggris yang umum seperti <code>if</code>, <code>else</code>, <code>return</code>), sehingga jauh lebih mudah dipelajari dan dipahami oleh manusia dibandingkan deretan kode biner."
+            },
+            {
+              topic: "Bahasa C dan C++",
+              q: "Bahasa pemrograman C++ merupakan salah satu contoh <em>high-level language</em> yang banyak digunakan untuk mengimplementasikan algoritma. Tokoh ilmuwan komputer yang mengembangkan bahasa pemrograman C++ adalah ....",
+              options: [
+                "Dennis Ritchie",
+                "Bjarne Stroustrup",
+                "Guido van Rossum",
+                "James Gosling",
+                "Mark Zuckerberg"
+              ],
+              k: encodeKey(1),
+              formula: "Pengembang Bahasa Pemrograman C++",
+              steps: "Bahasa pemrograman C++ dikembangkan oleh <strong>Bjarne Stroustrup</strong>. (Sebagai catatan: Dennis Ritchie adalah pencipta bahasa C, Guido van Rossum pencipta Python, dan James Gosling pencipta Java)."
+            },
+            {
+              topic: "Bahasa C dan C++",
+              q: "Sejarah mencatat bahwa bahasa pemrograman C++ mulai dikembangkan pada awal tahun 1980-an sebagai pengembangan dari bahasa pendahulunya. Tempat atau laboratorium tempat bahasa C++ pertama kali dikembangkan adalah ....",
+              options: [
+                "Microsoft Research",
+                "Bell Labs",
+                "Apple Park",
+                "IBM Research",
+                "Stanford Lab"
+              ],
+              k: encodeKey(1),
+              formula: "Sejarah Waktu & Tempat Pengembangan C++",
+              steps: "Bjarne Stroustrup mulai mengembangkan bahasa C++ pada <strong>awal tahun 1980-an</strong> di laboratorium <strong>Bell Labs</strong> sebagai pengembangan dan perluasan dari bahasa C."
+            },
+            {
+              topic: "Bahasa C dan C++",
+              q: "Bahasa C++ lahir sebagai pengembangan dan penyempurnaan dari salah satu bahasa pemrograman tertua yang sangat berpengaruh dalam dunia komputasi, yaitu bahasa ....",
+              options: [
+                "Python",
+                "Java",
+                "C",
+                "Pascal",
+                "HTML"
+              ],
+              k: encodeKey(2),
+              formula: "Bahasa Pemrograman Tertua (C)",
+              steps: "Bahasa <strong>C</strong> merupakan bahasa pemrograman tertua yang menjadi fondasi dasar pengembangan bahasa C++ (tanda <code>++</code> pada C++ sendiri melambangkan operator peningkatan dari bahasa C)."
+            },
+            {
+              topic: "Bahasa C dan C++",
+              q: "Untuk menulis, menyusun, dan menjalankan kode program dalam bahasa C++ pada komputer, perangkat lunak (aplikasi) yang digunakan sesuai dengan materi pembelajaran adalah ....",
+              options: [
+                "Dev C++",
+                "CorelDRAW",
+                "Adobe Photoshop",
+                "Microsoft Excel",
+                "CapCut"
+              ],
+              k: encodeKey(0),
+              formula: "Aplikasi Penulisan C++ (IDE)",
+              steps: "Sesuai kisi-kisi dan materi kelas, aplikasi IDE (<em>Integrated Development Environment</em>) yang digunakan untuk menulis, mengkompilasi, dan menjalankan kode bahasa C++ adalah <strong>Dev C++</strong>."
+            },
+            {
+              topic: "Bahasa C dan C++",
+              q: "Perhatikan contoh penulisan kode program dalam bahasa C++ berikut ini:<div class='code-snippet'>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; \"Hello SMA Muhammadiyah Beji\" &lt;&lt; endl;\n    return 0;\n}</div>Apabila kode program di atas dijalankan, hasil keluaran (<em>output</em>) yang akan muncul pada layar monitor adalah ....",
+              options: [
+                "<code>#include &lt;iostream&gt;</code>",
+                "<code>using namespace std;</code>",
+                "<code>Hello SMA Muhammadiyah Beji</code>",
+                "<code>int main()</code>",
+                "<code>return 0;</code>"
+              ],
+              k: encodeKey(2),
+              formula: "Analisis Keluaran (Output) Program C++",
+              steps: "Pada kode C++ tersebut, perintah <code>cout &lt;&lt; \"Hello SMA Muhammadiyah Beji\" &lt;&lt; endl;</code> bertugas mencetak teks yang berada di dalam tanda kutip ganda ke layar, sehingga output yang tampil adalah <code>Hello SMA Muhammadiyah Beji</code>."
+            },
+            {
+              topic: "Bahasa C dan C++",
+              q: "Pada potongan kode program C++ sebelumnya (<code>cout &lt;&lt; \"Hello SMA Muhammadiyah Beji\" &lt;&lt; endl;</code>), perintah yang berfungsi untuk menampilkan tulisan ke layar keluaran adalah ....",
+              options: [
+                "<code>#include</code>",
+                "<code>using namespace</code>",
+                "<code>cout</code>",
+                "<code>return 0</code>",
+                "<code>int main</code>"
+              ],
+              k: encodeKey(2),
+              formula: "Fungsi Perintah cout pada C++",
+              steps: "Perintah <code>cout</code> (dibaca <em>see-out</em>, singkatan dari <em>character output</em>) adalah perintah standar dalam bahasa C++ (bersama pustaka <code>&lt;iostream&gt;</code>) yang berfungsi untuk menampilkan keluaran ke layar monitor."
+            }
+          ]
+        },
+
+        // KELOMPOK 3: Tiga Cara Penulisan Algoritma (No. 18–22)
+        {
+          groupId: "cara-penulisan-algoritma",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Cara Penulisan Algoritma",
+              q: "Sebelum algoritma diubah menjadi kode program yang utuh, terdapat tiga cara penulisan algoritma yang umum digunakan, yaitu ....",
+              options: [
+                "Algoritma kalimat, <em>flowchart</em> (diagram alir), dan bahasa pemrograman/<em>pseudocode</em>",
+                "Algoritma biner, tabel periodik, dan diagram lingkaran",
+                "Kalimat tanya, kalimat perintah, dan paragraf deskripsi",
+                "Kode ASCII, kode batang (<em>barcode</em>), dan kode QR",
+                "Diagram batang, grafik garis, dan peta pikiran"
+              ],
+              k: encodeKey(0),
+              formula: "3 Cara Penulisan Algoritma",
+              steps: "Terdapat tiga cara penulisan algoritma yang dipelajari, yaitu: (1) Algoritma Kalimat (bahasa natural), (2) <em>Flowchart</em> (diagram alir), dan (3) Bahasa Pemrograman / <em>Pseudocode</em>."
+            },
+            {
+              topic: "Cara Penulisan Algoritma",
+              q: "Salah satu cara penulisan algoritma adalah menggunakan <em>pseudocode</em>. Pengertian <em>pseudocode</em> yang tepat adalah ....",
+              options: [
+                "Penulisan algoritma menggunakan simbol-simbol gambar seperti oval dan belah ketupat",
+                "Penulisan algoritma menggunakan kode semu yang menyerupai struktur bahasa pemrograman tertentu agar mudah dipahami programmer",
+                "Penulisan algoritma yang hanya berisi deretan angka biner 0 dan 1",
+                "Penulisan algoritma menggunakan bahasa daerah sehari-hari tanpa urutan langkah",
+                "Penulisan algoritma dalam bentuk tabel keuangan untuk menghitung anggaran"
+              ],
+              k: encodeKey(1),
+              formula: "Pengertian Pseudocode",
+              steps: "<em>Pseudocode</em> (kode semu) adalah cara menuliskan algoritma menggunakan notasi atau struktur kode yang menyerupai bahasa pemrograman tertentu, tetapi tidak terikat secara kaku pada aturan sintaks kompiler sehingga lebih fleksibel dibaca manusia."
+            },
+            {
+              topic: "Cara Penulisan Algoritma",
+              q: "Perbedaan yang paling jelas antara <em>algoritma kalimat</em> dan <em>pseudocode</em> dalam penyajian langkah penyelesaian masalah adalah ....",
+              options: [
+                "Algoritma kalimat ditulis memakai simbol panah dan kotak, sedangkan <em>pseudocode</em> memakai paragraf cerita",
+                "Algoritma kalimat ditulis memakai bahasa sehari-hari (bahasa natural), sedangkan <em>pseudocode</em> ditulis memakai kode semu yang menyerupai sintaks bahasa pemrograman",
+                "Algoritma kalimat hanya bisa dijalankan di aplikasi Dev C++, sedangkan <em>pseudocode</em> dijalankan di kalkulator",
+                "Algoritma kalimat tidak membutuhkan urutan yang logis, sedangkan <em>pseudocode</em> harus diurutkan",
+                "Algoritma kalimat memakai bahasa mesin 0 dan 1, sedangkan <em>pseudocode</em> memakai bahasa Indonesia baku"
+              ],
+              k: encodeKey(1),
+              formula: "Perbedaan Algoritma Kalimat vs. Pseudocode",
+              steps: "Perbedaan utamanya terletak pada gaya bahasa: <strong>algoritma kalimat</strong> memakai kalimat bahasa sehari-hari (bahasa natural seperti Bahasa Indonesia), sedangkan <strong>pseudocode</strong> memakai kode semu yang formatnya sudah mirip dengan struktur kode bahasa pemrograman."
+            },
+            {
+              topic: "Cara Penulisan Algoritma",
+              q: "Perhatikan pernyataan-pernyataan mengenai penulisan algoritma berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Algoritma kalimat ditulis menggunakan bahasa sehari-hari yang mudah dipahami manusia.</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span><em>Flowchart</em> menggunakan simbol-simbol tertentu untuk menggambarkan alur proses.</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Algoritma kalimat wajib menggunakan tanda titik koma (<code>;</code>) di setiap akhir barisnya.</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Bahasa pemrograman digunakan untuk mengimplementasikan algoritma agar bisa dijalankan komputer.</span></div></div>Pernyataan yang benar ditunjukkan oleh nomor ....",
+              options: [
+                "1, 2, dan 3",
+                "1, 2, dan 4",
+                "1, 3, dan 4",
+                "2, 3, dan 4",
+                "Semua pernyataan benar"
+              ],
+              k: encodeKey(1),
+              formula: "Karakteristik Metode Penulisan Algoritma",
+              steps: "Pernyataan 1, 2, dan 4 benar sesuai konsep penulisan algoritma. Pernyataan 3 salah karena algoritma kalimat ditulis dengan bahasa sehari-hari biasa tanpa aturan sintaks khusus seperti tanda titik koma (<code>;</code>)."
+            },
+            {
+              topic: "Cara Penulisan Algoritma",
+              q: "Dalam alur pembuatan perangkat lunak, algoritma natural (kalimat) memiliki peran penting sebagai jembatan penghubung yang mengubah alur berpikir pembuat program, yaitu dari ....",
+              options: [
+                "Kode biner &rarr; perangkat keras &rarr; monitor",
+                "Ide &rarr; logika &rarr; implementasi",
+                "Gambar &rarr; video &rarr; suara",
+                "Masalah &rarr; kebingungan &rarr; kesalahan",
+                "Perangkat lunak &rarr; sistem operasi &rarr; jaringan"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Jembatan Algoritma Natural",
+              steps: "Sesuai materi, algoritma natural berfungsi sebagai jembatan alur berpikir dari <strong>ide &rarr; logika &rarr; implementasi</strong>. Ide awal disusun menjadi logika yang urut dalam bentuk kalimat/bagan sebelum diimplementasikan menjadi kode program."
+            }
+          ]
+        },
+
+        // KELOMPOK 4: Algoritma Kalimat / Natural (No. 23–34)
+        {
+          groupId: "algoritma-kalimat",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Algoritma Kalimat",
+              q: "Algoritma kalimat sering disebut juga sebagai <em>algoritma natural</em> karena cara penulisannya yang ....",
+              options: [
+                "Menggunakan bahasa sehari-hari (seperti Bahasa Indonesia) yang alami dan mudah dipahami tanpa terikat sintaks khusus pemrograman",
+                "Hanya digunakan untuk menyelesaikan perhitungan yang berkaitan dengan fenomena alam",
+                "Dibuat secara otomatis oleh komputer tanpa perlu dipikirkan oleh manusia",
+                "Menggunakan gambar-gambar pemandangan sebagai simbol langkah kerjanya",
+                "Tidak memiliki aturan urutan dari langkah awal hingga langkah akhir"
+              ],
+              k: encodeKey(0),
+              formula: "Definisi Algoritma Natural",
+              steps: "Disebut <em>algoritma natural</em> karena ditulis menggunakan bahasa alami/sehari-hari manusia (contohnya Bahasa Indonesia) yang mudah dipahami oleh siapa saja tanpa membutuhkan sintaks khusus bahasa pemrograman."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Berikut ini yang merupakan salah satu ciri utama dari <em>algoritma kalimat</em> adalah ....",
+              options: [
+                "Menggunakan sintaks khusus dan tanda kurung kurawal <code>{ }</code> seperti bahasa C++",
+                "Langkah-langkahnya ditulis secara sederhana, urut, sistematis, dan tidak ambigu",
+                "Hanya boleh ditulis menggunakan singkatan bahasa Inggris teknis",
+                "Menggunakan simbol jajar genjang untuk setiap proses pemasukan data",
+                "Sulit untuk dikembangkan lebih lanjut menjadi <em>flowchart</em> maupun kode program"
+              ],
+              k: encodeKey(1),
+              formula: "Ciri-Ciri Algoritma Kalimat",
+              steps: "Ciri-ciri algoritma kalimat meliputi: menggunakan bahasa sehari-hari, langkah sederhana dan sistematis (urut serta tidak ambigu), menggambarkan proses logis, memakai kata kunci aksi, dan mudah dikembangkan ke bentuk lain."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Dalam penyusunan algoritma kalimat, setiap instruksi harus ditulis dengan kalimat yang jelas dan <strong>tidak ambigu</strong>. Arti dari syarat <em>\"tidak ambigu\"</em> tersebut adalah ....",
+              options: [
+                "Kalimat instruksi harus ditulis sepanjang satu paragraf penuh agar terlihat lengkap",
+                "Setiap langkah tidak boleh memiliki makna ganda atau menimbulkan penafsiran yang membingungkan pembaca",
+                "Setiap baris perintah wajib menggunakan istilah bahasa pemrograman tingkat rendah",
+                "Pembaca dibebaskan menafsirkan sendiri urutan langkah mana yang ingin dikerjakan lebih dulu",
+                "Setiap langkah harus selalu memiliki pilihan jawaban Ya dan Tidak"
+              ],
+              k: encodeKey(1),
+              formula: "Syarat Tidak Ambigu pada Algoritma",
+              steps: "Kata <em>\"tidak ambigu\"</em> berarti setiap kalimat langkah kerja harus jelas, lugas, dan memiliki satu arti yang pasti sehingga tidak menimbulkan penafsiran ganda atau membingungkan orang yang menjalankannya."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Untuk menegaskan tindakan nyata yang harus dilakukan pada setiap langkah algoritma kalimat, penulisan instruksi biasanya diawali dengan kata kunci aksi (<em>kata kerja</em>). Kelompok kata berikut yang seluruhnya termasuk kata kunci aksi dalam algoritma kalimat adalah ....",
+              options: [
+                "<em>Masukkan, Hitung, Bandingkan, Tampilkan, Ulangi</em>",
+                "<em>Cepat, Lambat, Logis, Sistematis, Rapi</em>",
+                "<em>Monitor, Keyboard, Mouse, Printer, CPU</em>",
+                "<em>Oval, Persegi, Panah, Lingkaran, Belah Ketupat</em>",
+                "<em>Biner, Desimal, Oktal, Heksadesimal, ASCII</em>"
+              ],
+              k: encodeKey(0),
+              formula: "Kata Kunci Aksi (Action Verbs)",
+              steps: "Dalam materi Algoritma Kalimat, dicontohkan lima kata kunci aksi (kata kerja di awal kalimat) yang umum dipakai, yaitu: <strong>Masukkan, Hitung, Bandingkan, Tampilkan, dan Ulangi</strong>."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Perhatikan urutan algoritma kalimat untuk menghitung luas persegi panjang berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Mulai</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span><strong>Masukkan</strong> nilai panjang (<em>p</em>) dan nilai lebar (<em>l</em>)</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span><strong>Hitung</strong> luas dengan rumus <em>p &times; l</em></span></div><div class='statement-row'><span class='statement-roman'>4.</span><span><strong>Tampilkan</strong> hasil perhitungan luas ke layar</span></div><div class='statement-row'><span class='statement-roman'>5.</span><span>Selesai</span></div></div>Pada algoritma di atas, kata kunci aksi yang menunjukkan proses pengolahan atau perhitungan data terdapat pada langkah nomor ....",
+              options: [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              k: encodeKey(2),
+              formula: "Identifikasi Kata Kerja Aksi Pemrosesan",
+              steps: "Pada langkah 3 tertulis <em>\"Hitung luas dengan rumus p &times; l\"</em>. Kata kunci aksi <strong>\"Hitung\"</strong> menunjukkan proses pengolahan/kalkulasi data (langkah 2 adalah input, langkah 4 adalah output)."
+            },
+            {
+              topic: "Algoritma Kalimat (Studi Kasus)",
+              q: "Perhatikan contoh algoritma natural ketika seseorang menelepon berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Mengangkat gagang telepon dan mendengarkan nada panggil.</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span>Memutar nomor telepon yang dituju.</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Apakah ada jawaban?<br>a. Jika ada jawaban, tanyakan apakah orang yang dituju ada? (a1. Jika ada, lakukan pembicaraan; a2. Jika tidak ada, titip pesan dan tutup pembicaraan).<br>b. Jika tidak ada jawaban, kerjakan langkah 4.</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Letakkan gagang telepon, tutup dan selesai.</span></div></div>Berdasarkan alur algoritma di atas, apabila nomor telepon sudah diputar tetapi <strong>tidak ada jawaban</strong> dari penerima telepon, tindakan yang harus dilakukan adalah ....",
+              options: [
+                "Mengulang memutar nomor telepon sebanyak lima kali",
+                "Langsung menitipkan pesan meskipun telepon tidak diangkat",
+                "Menanyakan apakah orang yang dituju sedang berada di tempat",
+                "Mengerjakan langkah 4, yaitu meletakkan gagang telepon, tutup, dan selesai",
+                "Tetap menunggu sampai ada orang lain yang mengangkat telepon"
+              ],
+              k: encodeKey(3),
+              formula: "Pembacaan Alur Percabangan Algoritma Natural",
+              steps: "Mengikuti alur percabangan pada langkah nomor 3 poin <strong>b</strong>: <em>\"Jika tidak ada jawaban, kerjakan langkah 4\"</em>, di mana langkah 4 berisi instruksi <em>\"Letakkan gagang telepon, tutup dan selesai\"</em>."
+            },
+            {
+              topic: "Algoritma Kalimat (Studi Kasus)",
+              q: "Masih berdasarkan contoh algoritma natural menelepon (Langkah 3a: <em>Jika ada jawaban, tanyakan apakah orang yang dituju ada? a1. Jika ada, lakukan pembicaraan; a2. Jika tidak ada, titip pesan dan tutup pembicaraan</em>), apabila telepon <strong>diangkat (ada jawaban)</strong>, namun <strong>orang yang dituju tidak ada</strong> di tempat, maka tindakan yang sesuai dengan urutan algoritma tersebut adalah ....",
+              options: [
+                "Langsung meletakkan gagang telepon tanpa berbicara sepatah kata pun",
+                "Tetap melakukan pembicaraan panjang lebar dengan siapa saja yang mengangkat",
+                "Menitipkan pesan kepada penerima telepon lalu menutup pembicaraan",
+                "Kembali ke langkah nomor 1 untuk mendengarkan nada panggil ulang",
+                "Memutar nomor telepon lain secara acak"
+              ],
+              k: encodeKey(2),
+              formula: "Percabangan Bersarang (Nested Condition)",
+              steps: "Mengikuti alur percabangan pada langkah nomor 3 poin <strong>a</strong> lalu masuk ke sub-poin <strong>a2</strong>: <em>\"Jika tidak ada, titip pesan dan tutup pembicaraan\"</em>."
+            },
+            {
+              topic: "Algoritma Kalimat (Studi Kasus)",
+              q: "Perhatikan langkah-langkah algoritma kalimat untuk membuat es teh manis yang disusun secara acak berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>(1)</span><span>Aduk campuran teh, gula, dan air panas hingga gula larut sempurna.</span></div><div class='statement-row'><span class='statement-roman'>(2)</span><span>Siapkan gelas, teh celup, gula pasir, air panas, dan es batu.</span></div><div class='statement-row'><span class='statement-roman'>(3)</span><span>Masukkan es batu secukupnya ke dalam gelas dan es teh manis siap disajikan.</span></div><div class='statement-row'><span class='statement-roman'>(4)</span><span>Masukkan teh celup dan gula ke dalam gelas, lalu tuangkan air panas.</span></div><div class='statement-row'><span class='statement-roman'>(5)</span><span>Angkat kantong teh celup setelah air berubah warna menjadi cokelat pekat.</span></div></div>Urutan algoritma kalimat yang paling logis dan sistematis untuk membuat es teh manis adalah ....",
+              options: [
+                "(2) – (4) – (1) – (5) – (3)",
+                "(2) – (4) – (5) – (1) – (3)",
+                "(4) – (2) – (5) – (1) – (3)",
+                "(2) – (1) – (4) – (5) – (3)",
+                "(5) – (2) – (4) – (1) – (3)"
+              ],
+              k: encodeKey(1),
+              formula: "Pengurutan Langkah Sistematis",
+              steps: "Urutan yang paling masuk akal secara logika pembuatan es teh manis: siapkan seluruh bahan dan alat (2) &rarr; masukkan teh celup dan gula lalu seduh dengan air panas agar teh larut (4) &rarr; angkat kantong teh celup setelah warna pas (5) &rarr; aduk hingga gula larut sempurna (1) &rarr; tambahkan es batu dan sajikan (3)."
+            },
+            {
+              topic: "Algoritma Kalimat (Studi Kasus)",
+              q: "Seorang siswa menuliskan potongan algoritma kalimat untuk mengirimkan pesan WhatsApp kepada teman sebagai berikut:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Buka aplikasi WhatsApp di ponsel.</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span>Pilih kontak teman yang akan dikirimi pesan.</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Tekan ikon kirim (<em>Send</em>).</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Ketik isi pesan yang ingin disampaikan.</span></div></div>Kesalahan penyusunan algoritma kalimat pada langkah di atas terletak pada ....",
+              options: [
+                "Penggunaan bahasa Indonesia yang terlalu sederhana",
+                "Urutan langkah 3 dan langkah 4 terbalik sehingga tidak logis jika dijalankan",
+                "Tidak adanya simbol belah ketupat untuk memilih kontak teman",
+                "Tidak dituliskannya kode biner dari isi pesan yang dikirim",
+                "Langkah terlalu sedikit sehingga pesan tidak akan terkirim"
+              ],
+              k: encodeKey(1),
+              formula: "Evaluasi Urutan Logis Instruksi",
+              steps: "Secara logika urutan waktu, isi pesan harus diketik terlebih dahulu baru kemudian menekan tombol kirim (<em>Send</em>). Pada soal, langkah 3 dan 4 terbalik sehingga tidak sistematis jika dijalankan."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Perhatikan kalimat instruksi dalam sebuah resep algoritma berikut:<br><em>\"Masukkan garam secukupnya dan masak sebentar saja sampai terasa pas.\"</em><br>Ditinjau dari ciri-ciri algoritma kalimat yang baik, kalimat instruksi di atas dinilai kurang tepat karena ....",
+              options: [
+                "Menggunakan kata kerja <em>\"Masukkan\"</em> di awal kalimat",
+                "Mengandung kata yang bersifat ambigu (<em>\"secukupnya\"</em>, <em>\"sebentar\"</em>, <em>\"pas\"</em>) sehingga ukurannya tidak pasti",
+                "Tidak ditulis menggunakan bahasa pemrograman tingkat tinggi seperti C++",
+                "Langkahnya terlalu sistematis dan mudah ditebak hasilnya",
+                "Tidak memiliki tanda titik koma di akhir kalimat"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Kalimat Ambigu",
+              steps: "Kata <em>\"secukupnya\"</em>, <em>\"sebentar\"</em>, dan <em>\"pas\"</em> bersifat relatif dan tidak memiliki ukuran yang pasti. Dalam algoritma kalimat, hal ini melanggar aturan <strong>tidak ambigu</strong> karena setiap orang bisa menafsirkan takaran yang berbeda-beda."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Salah satu keunggulan algoritma kalimat adalah sifatnya yang <em>\"mudah dikembangkan ke bentuk lain\"</em>. Maksud dari pernyataan tersebut adalah ....",
+              options: [
+                "Algoritma kalimat dapat langsung dicetak menjadi perangkat keras komputer",
+                "Urutan langkah dalam algoritma kalimat dapat dengan mudah diterjemahkan menjadi <em>pseudocode</em>, <em>flowchart</em>, atau kode program",
+                "Algoritma kalimat tidak memerlukan proses pemikiran logis sebelum ditulis",
+                "Algoritma kalimat otomatis berubah menjadi aplikasi tanpa perlu diketik ulang",
+                "Algoritma kalimat hanya bisa diubah menjadi diagram lingkaran"
+              ],
+              k: encodeKey(1),
+              formula: "Pengembangan Algoritma Kalimat",
+              steps: "Karena alur logikanya sudah tersusun rapi dalam bahasa sehari-hari, algoritma kalimat dapat dengan mudah diterjemahkan ke tahap berikutnya, baik menjadi <em>pseudocode</em>, digambar menjadi <em>flowchart</em>, maupun diketik menjadi program komputer."
+            },
+            {
+              topic: "Algoritma Kalimat",
+              q: "Perhatikan algoritma kalimat penentuan predikat kelulusan berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Mulai</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span>Masukkan nilai akhir siswa</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Bandingkan nilai akhir dengan batas KKM yaitu 75</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Jika nilai akhir lebih besar atau sama dengan 75 (&ge; 75), tampilkan keterangan <code>\"Lulus\"</code>. Jika kurang dari 75, tampilkan keterangan <code>\"Tidak Lulus\"</code></span></div><div class='statement-row'><span class='statement-roman'>5.</span><span>Selesai</span></div></div>Apabila seorang siswa mendapatkan nilai akhir tepat <strong>75</strong>, hasil keluaran yang ditampilkan oleh algoritma tersebut adalah ....",
+              options: [
+                "<code>\"Lulus\"</code> karena nilai 75 memenuhi syarat lebih besar atau sama dengan 75",
+                "<code>\"Tidak Lulus\"</code> karena nilainya harus di atas 75",
+                "Program berhenti tanpa menampilkan keterangan apa pun",
+                "Kembali ke langkah 2 untuk memasukkan nilai ulang",
+                "Menampilkan kedua keterangan secara bersamaan"
+              ],
+              k: encodeKey(0),
+              formula: "Evaluasi Kondisi Batas (&ge;)",
+              steps: "Syarat kelulusan pada langkah 4 menggunakan tanda pertidaksamaan lebih besar atau sama dengan 75 (&ge; 75). Karena nilai 75 termasuk ke dalam batas syarat tersebut, maka keluaran yang tampil adalah <code>\"Lulus\"</code>."
+            }
+          ]
+        },
+
+        // KELOMPOK 5: Flowchart — Pengertian, Kelompok Simbol, Simbol Bergambar, & Alur (No. 35–50)
+        {
+          groupId: "flowchart-materi",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Flowchart (Pengertian)",
+              q: "Selain menggunakan kalimat dan kode, algoritma juga dapat disajikan secara visual dalam bentuk <em>flowchart</em>. Pengertian <em>flowchart</em> (diagram alir) yang paling tepat adalah ....",
+              options: [
+                "Daftar urutan kode biner 0 dan 1 yang disusun dalam bentuk tabel baris dan kolom",
+                "Bagan atau diagram yang menggambarkan urutan langkah dan hubungan antarproses secara visual menggunakan simbol-simbol tertentu",
+                "Kumpulan teks perintah dalam bahasa C++ yang ditulis di aplikasi Dev C++",
+                "Catatan penjelasan program yang ditulis dalam bentuk paragraf panjang tanpa gambar",
+                "Perangkat keras komputer yang berfungsi menampilkan gambar ke layar monitor"
+              ],
+              k: encodeKey(1),
+              formula: "Definisi Flowchart (Diagram Alir)",
+              steps: "<em>Flowchart</em> (diagram alir) adalah bagan yang menggambarkan urutan langkah kerja dan hubungan antarproses secara visual dengan menggunakan simbol-simbol standar tertentu."
+            },
+            {
+              topic: "Flowchart (Kelompok Simbol)",
+              q: "Simbol-simbol yang digunakan dalam pembuatan <em>flowchart</em> dikelompokkan menjadi tiga kelompok utama berdasarkan fungsinya, yaitu ....",
+              options: [
+                "<em>Flow direction symbols</em>, <em>processing symbols</em>, dan <em>input-output symbols</em>",
+                "<em>Start symbols</em>, <em>middle symbols</em>, dan <em>stop symbols</em>",
+                "<em>Hardware symbols</em>, <em>software symbols</em>, dan <em>brainware symbols</em>",
+                "<em>Text symbols</em>, <em>number symbols</em>, dan <em>image symbols</em>",
+                "<em>Low-level symbols</em>, <em>medium-level symbols</em>, dan <em>high-level symbols</em>"
+              ],
+              k: encodeKey(0),
+              formula: "3 Kelompok Simbol Flowchart",
+              steps: "Sesuai kisi-kisi materi, simbol-simbol dalam <em>flowchart</em> dikelompokkan menjadi tiga kelompok utama, yaitu: <em>Flow direction symbols</em> (penghubung alur), <em>Processing symbols</em> (pemrosesan), dan <em>Input-output symbols</em> (masukan dan keluaran)."
+            },
+            {
+              topic: "Flowchart (Kelompok Simbol)",
+              q: "Kelompok simbol <em>flow direction symbols</em> (seperti garis dengan tanda panah) memiliki peran penting dalam sebuah <em>flowchart</em>, yaitu untuk ....",
+              options: [
+                "Menunjukkan perhitungan rumus matematika yang diproses oleh komputer",
+                "Menandai titik dimulainya suatu algoritma dan titik berakhirnya proses",
+                "Menghubungkan alur antara simbol satu dengan simbol lainnya (<em>connecting line</em>) serta menunjukkan arah aliran proses",
+                "Menyatakan pemasukan data dari keyboard secara manual oleh pengguna",
+                "Mengambil keputusan berdasarkan dua kondisi pilihan Ya dan Tidak"
+              ],
+              k: encodeKey(2),
+              formula: "Fungsi Flow Direction Symbols",
+              steps: "<em>Flow direction symbols</em> (simbol garis berpanah atau <em>connecting line</em>) berfungsi untuk menghubungkan antara simbol yang satu dengan simbol lainnya serta menunjukkan arah aliran proses dari awal hingga akhir."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-38",
+              imgAlt: "Simbol Oval (Terminator Symbol)",
+              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>oval</strong> (persegi panjang dengan kedua ujung melengkung) di atas. Simbol yang berfungsi untuk menandai permulaan (<em>Start</em>) atau akhir (<em>Stop</em>) dari suatu kegiatan ini disebut ....",
+              options: [
+                "<em>Processing Symbol</em>",
+                "<em>Decision Symbol</em>",
+                "<em>Terminator Symbol</em>",
+                "<em>Input-Output Symbol</em>",
+                "<em>Connector Symbol</em>"
+              ],
+              k: encodeKey(2),
+              formula: "Identifikasi Simbol Terminator",
+              steps: "<em>Terminator Symbol</em> berbentuk <strong>oval</strong> (persegi panjang dengan kedua ujung melengkung) dan digunakan untuk menandai titik permulaan (<em>Start</em>) atau akhir (<em>Stop</em>) dari suatu program/kegiatan."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-39",
+              imgAlt: "Simbol Belah Ketupat (Decision Symbol)",
+              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>belah ketupat</strong> di atas. Simbol yang berfungsi untuk menunjukkan pemilihan proses berdasarkan kondisi tertentu (menghasilkan dua kemungkinan jawaban, yaitu <em>Ya</em> dan <em>Tidak</em>) ini disebut ....",
+              options: [
+                "<em>Terminator Symbol</em>",
+                "<em>Decision Symbol</em>",
+                "<em>Flow Direction Symbol</em>",
+                "<em>Manual Operation Symbol</em>",
+                "<em>Preparation Symbol</em>"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Simbol Decision",
+              steps: "<em>Decision Symbol</em> berbentuk <strong>belah ketupat</strong> dan berfungsi untuk menunjukkan pemilihan proses berdasarkan kondisi tertentu yang menghasilkan dua kemungkinan cabang jawaban, yaitu <em>Ya</em> dan <em>Tidak</em>."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-40",
+              imgAlt: "Simbol Persegi Panjang (Processing Symbol)",
+              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>persegi panjang</strong> biasa di atas. Simbol tersebut termasuk ke dalam kelompok <em>processing symbols</em> dan memiliki fungsi untuk ....",
+              options: [
+                "Menyatakan proses pengolahan atau perhitungan yang dilakukan oleh komputer",
+                "Memasukkan data angka dari pengguna ke dalam sistem",
+                "Menghubungkan alur diagram yang terputus pada halaman kertas berbeda",
+                "Menampilkan hasil cetakan laporan ke atas dokumen kertas",
+                "Menandai awal dan akhir dari sebuah diagram alir"
+              ],
+              k: encodeKey(0),
+              formula: "Identifikasi Simbol Process",
+              steps: "<em>Processing Symbol</em> berbentuk <strong>persegi panjang</strong> biasa dan digunakan untuk menunjukkan proses pengolahan data atau perhitungan aritmatika yang dilakukan oleh komputer."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-41",
+              imgAlt: "Simbol Jajar Genjang (Input-Output Symbol)",
+              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>jajar genjang</strong> di atas. Simbol tersebut digunakan dalam diagram alir untuk menyatakan ....",
+              options: [
+                "Penyambungan proses dalam halaman kerja yang sama",
+                "Proses pemasukan data (<em>input</em>) atau penampilan hasil (<em>output</em>) tanpa bergantung pada jenis peralatannya",
+                "Pemilihan kondisi percabangan Ya dan Tidak",
+                "Pengolahan data yang dilakukan secara manual oleh manusia",
+                "Pemberian nilai awal (inisialisasi) di dalam tempat penyimpanan"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Simbol Input-Output",
+              steps: "<em>Input-Output Symbol</em> berbentuk <strong>jajar genjang</strong> dan digunakan untuk menyatakan proses masukan (<em>input</em>) maupun keluaran (<em>output</em>) secara umum tanpa bergantung pada jenis peralatannya."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-42",
+              imgAlt: "Simbol Lingkaran (On-Page Connector Symbol)",
+              q: "Perhatikan gambar simbol penghubung (<em>Connector Symbol</em>) berbentuk <strong>lingkaran</strong> di atas. Fungsi dari simbol penghubung berbentuk lingkaran tersebut adalah untuk ....",
+              options: [
+                "Keluar-masuk atau penyambungan proses pada lembar atau halaman kerja yang berbeda",
+                "Keluar-masuk atau penyambungan proses di dalam lembar atau halaman kerja yang sama",
+                "Penyimpanan data cadangan ke dalam pita magnetik (<em>magnetic tape</em>)",
+                "Pengolahan data yang dikerjakan secara manual tanpa bantuan komputer",
+                "Pemasukan data secara langsung melalui tombol keyboard"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Connector (On-Page Reference)",
+              steps: "Simbol penghubung berbentuk <strong>lingkaran</strong> (<em>On-Page Reference</em>) berfungsi untuk keluar-masuk atau menyambungkan alur proses yang masih berada di dalam satu lembar atau halaman kerja yang sama."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-43",
+              imgAlt: "Simbol Segilima (Off-Page Connector Symbol)",
+              q: "Perhatikan gambar simbol <em>Connector</em> berbentuk <strong>segilima yang meruncing ke bawah</strong> di atas. Simbol tersebut digunakan apabila alur <em>flowchart</em> ....",
+              options: [
+                "Terputus dan harus disambungkan pada lembar atau halaman kerja yang berbeda",
+                "Masih berada pada satu kolom yang sama di halaman pertama",
+                "Membutuhkan masukan data dari kartu berlubang (<em>punch card</em>)",
+                "Mengalami kesalahan logika pada rumus aritmatika",
+                "Akan dicetak langsung ke layar monitor (<em>display</em>)"
+              ],
+              k: encodeKey(0),
+              formula: "Identifikasi Connector (Off-Page Reference)",
+              steps: "Simbol penghubung berbentuk <strong>segilima meruncing ke bawah</strong> (<em>Off-Page Reference</em>) digunakan untuk keluar-masuk atau menyambungkan alur proses apabila diagram harus dilanjutkan pada lembar atau halaman kerja yang berbeda."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-44",
+              imgAlt: "Simbol Trapesium Terbalik (Manual Operation)",
+              q: "Perhatikan gambar simbol berbentuk <strong>trapesium terbalik</strong> (<em>Manual Operation</em>) di atas. Simbol ini berbeda dengan persegi panjang biasa karena digunakan untuk menunjukkan ....",
+              options: [
+                "Pengolahan data otomatis yang sepenuhnya dikerjakan oleh prosesor komputer",
+                "Pengolahan atau pekerjaan yang dilakukan secara manual (tidak dilakukan oleh komputer)",
+                "Penyediaan tempat penyimpanan untuk memberikan nilai awal pada variabel",
+                "Pelaksanaan suatu bagian sub-program atau prosedur yang sudah dibuat sebelumnya",
+                "Peralatan keluaran yang digunakan untuk menampilkan gambar seperti layar dan plotter"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Simbol Manual Operation",
+              steps: "<em>Manual Operation Symbol</em> berbentuk <strong>trapesium terbalik</strong> dan berfungsi untuk menunjukkan proses pengolahan atau pekerjaan yang dilakukan secara manual (tidak dikerjakan oleh komputer)."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-45",
+              imgAlt: "Simbol Segienam (Preparation Symbol)",
+              q: "Perhatikan gambar simbol berbentuk <strong>segienam</strong> (<em>Preparation</em>) di atas. Fungsi utama simbol ini pada diagram alir adalah untuk ....",
+              options: [
+                "Mempersiapkan penyimpanan yang akan digunakan sebagai tempat pengolahan atau memberikan nilai awal",
+                "Menyatakan bahwa masukan data berasal dari kartu berlubang (<em>punch card</em>)",
+                "Menghubungkan dua simbol yang letaknya bersebelahan dalam satu baris",
+                "Menunjukkan pilihan kondisi benar atau salah dalam percabangan",
+                "Mencetak hasil akhir perhitungan ke dalam bentuk dokumen kertas fisik"
+              ],
+              k: encodeKey(0),
+              formula: "Identifikasi Simbol Preparation",
+              steps: "<em>Preparation Symbol</em> berbentuk <strong>segienam</strong> dan berfungsi untuk mempersiapkan penyimpanan yang akan digunakan sebagai tempat pengolahan (atau menyediakan tempat penyimpanan untuk memberikan nilai awal/inisialisasi)."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-46",
+              imgAlt: "Simbol Predefined Process",
+              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>persegi panjang dengan dua garis vertikal tambahan di sisi kiri dan kanan bagian dalamnya</strong> (<em>Predefined Process</em>) di atas. Fungsi dari simbol tersebut adalah ....",
+              options: [
+                "Menunjukkan pelaksanaan suatu bagian sub-program atau prosedur tertentu",
+                "Memasukkan data angka secara manual menggunakan keyboard daring (<em>on-line</em>)",
+                "Menyatakan tempat penyimpanan data pada disk atau penyimpanan daring",
+                "Menampilkan hasil proses ke layar monitor atau mesin pencetak (<em>plotter</em>)",
+                "Menandai akhir dari seluruh rangkaian program yang dijalankan"
+              ],
+              k: encodeKey(0),
+              formula: "Identifikasi Simbol Predefined Process",
+              steps: "Persegi panjang dengan dua garis vertikal tambahan di sisi dalam kiri dan kanan adalah <em>Predefined Process</em>, yang berfungsi untuk menunjukkan pelaksanaan suatu bagian sub-program atau prosedur."
+            },
+            {
+              topic: "Flowchart (Bentuk Simbol)",
+              imgBase: "soal-tik-47",
+              imgAlt: "Simbol Dokumen (Document Symbol)",
+              q: "Perhatikan gambar simbol berbentuk <strong>persegi panjang dengan bagian sisi bawah yang melengkung bergelombang</strong> (<em>Simbol Dokumen</em>) di atas. Simbol ini digunakan untuk menyatakan bahwa ....",
+              options: [
+                "Program dimulai dari langkah tersebut",
+                "Input berasal dari dokumen berbentuk kertas atau output dicetak ke media kertas",
+                "Data sedang dihitung secara otomatis di dalam memori komputer",
+                "Alur diagram berpindah ke halaman kertas berikutnya",
+                "Pengguna harus memilih jawaban Ya atau Tidak"
+              ],
+              k: encodeKey(1),
+              formula: "Identifikasi Simbol Document",
+              steps: "Simbol <em>Document</em> (persegi panjang dengan bagian bawah bergelombang) menyatakan bahwa data masukan (<em>input</em>) berasal dari dokumen berbentuk kertas atau hasil keluaran (<em>output</em>) dicetak ke media kertas."
+            },
+            {
+              topic: "Flowchart (Analisis Alur)",
+              q: "Perhatikan contoh urutan <em>flowchart</em> menghitung luas persegi panjang berikut ini:<div class='code-snippet'>[Mulai] &rarr; [Input lebar] &rarr; [Input panjang] &rarr; [Luas = p * l] &rarr; [Tampilkan Luas] &rarr; [Selesai]</div>Pada rangkaian <em>flowchart</em> tersebut, langkah yang harus digambarkan menggunakan simbol <strong>jajar genjang</strong> (<em>Input-Output</em>) berjumlah ....",
+              options: [
+                "1 langkah (hanya <code>Tampilkan Luas</code>)",
+                "2 langkah (<code>Mulai</code> dan <code>Selesai</code>)",
+                "3 langkah (<code>Input lebar</code>, <code>Input panjang</code>, dan <code>Tampilkan Luas</code>)",
+                "4 langkah (<code>Input lebar</code>, <code>Input panjang</code>, <code>Luas = p * l</code>, dan <code>Tampilkan Luas</code>)",
+                "6 langkah (seluruh bagian dari <code>Mulai</code> sampai <code>Selesai</code>)"
+              ],
+              k: encodeKey(2),
+              formula: "Identifikasi Simbol Input-Output pada Flowchart",
+              steps: "Berdasarkan contoh <em>flowchart</em> luas persegi panjang, simbol <strong>jajar genjang</strong> (<em>Input-Output</em>) digunakan sebanyak <strong>3 kali</strong>, yaitu pada bagian <code>Input lebar</code>, <code>Input panjang</code>, dan <code>Tampilkan Luas</code>. (Sedangkan <code>Mulai</code> dan <code>Selesai</code> memakai oval, dan <code>Luas = p * l</code> memakai persegi panjang)."
+            },
+            {
+              topic: "Flowchart (Analisis Alur)",
+              q: "Merujuk pada rangkaian <em>flowchart</em> menghitung luas persegi panjang (<code>[Mulai] &rarr; [Input lebar] &rarr; [Input panjang] &rarr; [Luas = p * l] &rarr; [Tampilkan Luas] &rarr; [Selesai]</code>), langkah proses perhitungan <code>[Luas = p * l]</code> harus digambarkan menggunakan simbol berbentuk ....",
+              options: [
+                "Oval (<em>Terminator</em>)",
+                "Jajar genjang (<em>Input-Output</em>)",
+                "Persegi panjang (<em>Process</em>)",
+                "Belah ketupat (<em>Decision</em>)",
+                "Lingkaran (<em>Connector</em>)"
+              ],
+              k: encodeKey(2),
+              formula: "Penentuan Simbol Proses Perhitungan",
+              steps: "Langkah <code>Luas = p * l</code> merupakan proses perhitungan matematika yang dikerjakan oleh komputer, sehingga digambarkan menggunakan simbol <strong>persegi panjang</strong> (<em>Process</em>)."
+            },
+            {
+              topic: "Flowchart (Analisis Alur)",
+              q: "Perhatikan alur <em>flowchart</em> penentuan ketuntasan belajar berikut ini:<div class='code-snippet'>[Mulai] &rarr; [Input Nilai] &rarr; &lt;Apakah Nilai &ge; 80?&gt;\n  &bull; Jika Ya    &rarr; [Tampilkan \"Tuntas\"]   &rarr; [Selesai]\n  &bull; Jika Tidak &rarr; [Tampilkan \"Remedial\"] &rarr; [Selesai]</div>Apabila seorang siswa memasukkan nilai <strong>75</strong>, urutan bentuk simbol yang dilewati dari awal hingga akhir adalah ....",
+              options: [
+                "Oval &rarr; Jajar genjang &rarr; Belah ketupat &rarr; Jajar genjang (<code>Tampilkan \"Tuntas\"</code>) &rarr; Oval",
+                "Oval &rarr; Jajar genjang &rarr; Belah ketupat &rarr; Jajar genjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval",
+                "Oval &rarr; Persegi panjang &rarr; Belah ketupat &rarr; Persegi panjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval",
+                "Jajar genjang &rarr; Oval &rarr; Belah ketupat &rarr; Jajar genjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval",
+                "Oval &rarr; Jajar genjang &rarr; Lingkaran &rarr; Jajar genjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval"
+              ],
+              k: encodeKey(1),
+              formula: "Penelusuran Alur Percabangan Flowchart",
+              steps: "Alurnya berjalan sebagai berikut: dimulai dari <code>Mulai</code> (<strong>Oval</strong>) &rarr; <code>Input Nilai</code> 75 (<strong>Jajar genjang</strong>) &rarr; pengecekan kondisi <code>Apakah Nilai &ge; 80?</code> (<strong>Belah ketupat</strong>). Karena 75 tidak memenuhi syarat &ge; 80 (bernilai <strong>Tidak</strong>), alur bercabang ke <code>Tampilkan \"Remedial\"</code> (<strong>Jajar genjang</strong>) &rarr; diakhiri pada <code>Selesai</code> (<strong>Oval</strong>)."
+            }
+          ]
+        }
+      ];
+
+      // Fisher-Yates Shuffle dasar
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = temp;
+        }
+        return arr;
+      }
+
+      // Acak urutan berdasarkan pengelompokan bobot/hubungan soal + acak pilihan PG (A-E)
+      function prepareQuizData(groups) {
+        const shuffledGroups = shuffleArray(groups);
+
+        const flattenedQuestions = [];
+        shuffledGroups.forEach(function (grp) {
+          const groupItems = grp.shuffleWithin ? shuffleArray(grp.items) : grp.items.slice();
+          groupItems.forEach(function (item) {
+            flattenedQuestions.push(item);
+          });
+        });
+
+        return flattenedQuestions.map(function (item) {
+          const origCorrectIdx = decodeKey(item.k);
+          const pairedOptions = item.options.map(function (optText, idx) {
+            return {
+              text: optText,
+              isCorrect: idx === origCorrectIdx
+            };
+          });
+          const shuffledOptions = shuffleArray(pairedOptions);
+          const newCorrectIdx = shuffledOptions.findIndex(function (opt) {
+            return opt.isCorrect;
+          });
+
+          return {
+            topic: item.topic,
+            imgBase: item.imgBase || null,
+            imgAlt: item.imgAlt || "",
+            q: item.q,
+            options: shuffledOptions.map(function (opt) { return opt.text; }),
+            k: encodeKey(newCorrectIdx),
+            formula: item.formula,
+            steps: item.steps
+          };
+        });
+      }
+
+      let questions = prepareQuizData(questionGroups);
+      const letters = ["A", "B", "C", "D", "E"];
+      let currentIndex = 0;
+      let userAnswers = new Array(questions.length).fill(null);
+      let revealedQuestions = new Array(questions.length).fill(false);
+      let isSubmitted = false;
+      let studyMode = false;
+
+      const elWelcomePopup = document.getElementById("welcomePopup");
+      const elBtnClosePopup = document.getElementById("btnClosePopup");
+      const elBtnStartQuiz = document.getElementById("btnStartQuiz");
+      const elBtnOpenDonate = document.getElementById("btnOpenDonate");
+
+      const elResultScreen = document.getElementById("resultScreen");
+      const elQuizMainGrid = document.getElementById("quizMainGrid");
+      const elMobileToolbar = document.getElementById("mobileToolbar");
+
+      const elQuestionBadge = document.getElementById("questionBadge");
+      const elQuestionTopic = document.getElementById("questionTopic");
+      const elQuestionImageBox = document.getElementById("questionImageBox");
+      const elQuestionImageEl = document.getElementById("questionImageEl");
+      const elImageFallbackNote = document.getElementById("imageFallbackNote");
+      const elQuestionText = document.getElementById("questionText");
+      const elOptionsList = document.getElementById("optionsList");
+      const elFinishPrompt = document.getElementById("finishPrompt");
+      const elFinishPromptText = document.getElementById("finishPromptText");
+      const elBtnPromptSeeScore = document.getElementById("btnPromptSeeScore");
+
+      const elExplanationBox = document.getElementById("explanationBox");
+      const elFormulaText = document.getElementById("formulaText");
+      const elExplanationSteps = document.getElementById("explanationSteps");
+      const elNavGrid = document.getElementById("navGrid");
+
+      const elProgressFill = document.getElementById("progressFill");
+      const elAnsweredLabel = document.getElementById("answeredLabel");
+      const elPercentLabel = document.getElementById("percentLabel");
+      const elMobileProgressFill = document.getElementById("mobileProgressFill");
+      const elMobileAnsweredLabel = document.getElementById("mobileAnsweredLabel");
+      const elMobilePercentLabel = document.getElementById("mobilePercentLabel");
+
+      const elBtnPrev = document.getElementById("btnPrev");
+      const elBtnNext = document.getElementById("btnNext");
+      const elBtnNextLabel = document.getElementById("btnNextLabel");
+      const elBtnCheckSingle = document.getElementById("btnCheckSingle");
+      const elBtnToggleStudy = document.getElementById("btnToggleStudy");
+      const elStudyBtnLabel = document.getElementById("studyBtnLabel");
+      const elBtnHeaderGrade = document.getElementById("btnHeaderGrade");
+      const elHeaderGradeLabel = document.getElementById("headerGradeLabel");
+
+      const elSidebarDrawer = document.getElementById("sidebarDrawer");
+      const elBtnOpenNavDrawer = document.getElementById("btnOpenNavDrawer");
+      const elBtnCloseNavDrawer = document.getElementById("btnCloseNavDrawer");
+      const elBtnDrawerSeeScore = document.getElementById("btnDrawerSeeScore");
+      const elBtnDrawerReset = document.getElementById("btnDrawerReset");
+      const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
+      const elBtnResetFromResult = document.getElementById("btnResetFromResult");
+
+      // Pemrosesan gambar multi-ekstensi (.png, .jpg, .jpeg)
+      function loadQuestionImage(baseName, altText) {
+        const extensions = [".png", ".jpg", ".jpeg"];
+        let extIdx = 0;
+
+        elImageFallbackNote.style.display = "none";
+        elQuestionImageEl.style.display = "block";
+        elQuestionImageEl.alt = altText || baseName;
+
+        function tryNextExt() {
+          if (extIdx >= extensions.length) {
+            elQuestionImageEl.style.display = "none";
+            elImageFallbackNote.innerHTML = `Gambar ilustrasi: <strong>${altText}</strong><br><span style="font-size:0.75rem; font-weight:400;">(Letakkan file <strong>${baseName}.png / .jpg</strong> di folder yang sama)</span>`;
+            elImageFallbackNote.style.display = "block";
+            return;
+          }
+          elQuestionImageEl.src = baseName + extensions[extIdx];
+          extIdx++;
+        }
+
+        elQuestionImageEl.onerror = tryNextExt;
+        tryNextExt();
+      }
+
+      function openWelcomePopup() {
+        elWelcomePopup.classList.add("open");
+      }
+
+      function closeWelcomePopup() {
+        elWelcomePopup.classList.remove("open");
+      }
+
+      elBtnClosePopup.addEventListener("click", closeWelcomePopup);
+      elBtnStartQuiz.addEventListener("click", closeWelcomePopup);
+      elBtnOpenDonate.addEventListener("click", openWelcomePopup);
+      elWelcomePopup.addEventListener("click", function (e) {
+        if (e.target === elWelcomePopup) closeWelcomePopup();
+      });
+
+      elBtnOpenNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.add("mobile-open");
+      });
+
+      elBtnCloseNavDrawer.addEventListener("click", function () {
+        elSidebarDrawer.classList.remove("mobile-open");
+      });
+
+      elSidebarDrawer.addEventListener("click", function (e) {
+        if (e.target === elSidebarDrawer) {
+          elSidebarDrawer.classList.remove("mobile-open");
+        }
+      });
+
+      function getCheckSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+
+      function getCrossSvg() {
+        return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`;
+      }
+
+      function showResultScreen() {
+        isSubmitted = true;
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        let correct = 0;
+        let wrong = 0;
+        let empty = 0;
+
+        userAnswers.forEach(function (ans, idx) {
+          const correctIdx = decodeKey(questions[idx].k);
+          if (ans === null) {
+            empty++;
+          } else if (ans === correctIdx) {
+            correct++;
+          } else {
+            wrong++;
+          }
+        });
+
+        const score = Math.round((correct / questions.length) * 100);
+        document.getElementById("scoreValue").textContent = score;
+        document.getElementById("correctCount").textContent = `${correct} Benar`;
+        document.getElementById("wrongCount").textContent = `${wrong} Salah`;
+        document.getElementById("emptyCount").textContent = `${empty} Kosong`;
+
+        let predicate = "Perlu Latihan Lagi";
+        if (score >= 90) predicate = "Sangat Memuaskan";
+        else if (score >= 75) predicate = "Tuntas & Baik";
+        else if (score >= 60) predicate = "Cukup Baik";
+        document.getElementById("gradePredicate").textContent = predicate;
+
+        elQuizMainGrid.style.display = "none";
+        elMobileToolbar.style.display = "none";
+        elResultScreen.classList.add("visible");
+        elHeaderGradeLabel.textContent = "Lihat Nilai";
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function returnToQuizReview(targetIndex) {
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+        currentIndex = typeof targetIndex === "number" ? targetIndex : 0;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetAll() {
+        questions = prepareQuizData(questionGroups);
+        currentIndex = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        revealedQuestions = new Array(questions.length).fill(false);
+        isSubmitted = false;
+        studyMode = false;
+        elBtnToggleStudy.classList.remove("active");
+        elStudyBtnLabel.textContent = "Pembahasan";
+        elSidebarDrawer.classList.remove("mobile-open");
+
+        elResultScreen.classList.remove("visible");
+        elQuizMainGrid.style.display = "";
+        elMobileToolbar.style.display = "";
+
+        updateProgress();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderNavGrid() {
+        elNavGrid.innerHTML = "";
+        questions.forEach(function (_, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-num";
+          btn.textContent = idx + 1;
+          if (idx === currentIndex) btn.classList.add("current");
+
+          if (isSubmitted) {
+            const correctIdx = decodeKey(questions[idx].k);
+            if (userAnswers[idx] === correctIdx) {
+              btn.classList.add("graded-correct");
+            } else if (userAnswers[idx] !== null) {
+              btn.classList.add("graded-wrong");
+            }
+          } else if (userAnswers[idx] !== null) {
+            btn.classList.add("answered");
+          }
+
+          btn.addEventListener("click", function () {
+            currentIndex = idx;
+            elSidebarDrawer.classList.remove("mobile-open");
+            renderQuestion();
+          });
+          elNavGrid.appendChild(btn);
+        });
+      }
+
+      function updateProgress() {
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const pct = Math.round((answeredCount / questions.length) * 100);
+
+        elProgressFill.style.width = `${pct}%`;
+        elAnsweredLabel.textContent = `${answeredCount} / ${questions.length} Terjawab`;
+        elPercentLabel.textContent = `${pct}%`;
+
+        elMobileProgressFill.style.width = `${pct}%`;
+        elMobileAnsweredLabel.textContent = `${answeredCount}/${questions.length} Terjawab`;
+        elMobilePercentLabel.textContent = `${pct}%`;
+      }
+
+      function renderQuestion() {
+        const item = questions[currentIndex];
+        const correctIdx = decodeKey(item.k);
+        const selected = userAnswers[currentIndex];
+        const showKey = isSubmitted || studyMode || revealedQuestions[currentIndex];
+        const answeredCount = userAnswers.filter(function (a) { return a !== null; }).length;
+        const allAnswered = answeredCount === questions.length;
+        const isLastQuestion = currentIndex === questions.length - 1;
+
+        elQuestionBadge.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
+        elQuestionTopic.textContent = item.topic;
+
+        if (item.imgBase) {
+          elQuestionImageBox.classList.add("visible");
+          loadQuestionImage(item.imgBase, item.imgAlt);
+        } else {
+          elQuestionImageBox.classList.remove("visible");
+          elQuestionImageEl.src = "";
+        }
+
+        elQuestionText.innerHTML = item.q;
+
+        elOptionsList.innerHTML = "";
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-item";
+
+          let statusIcon = "";
+
+          if (showKey) {
+            btn.classList.add("locked");
+            if (optIdx === correctIdx) {
+              btn.classList.add("correct");
+              statusIcon = getCheckSvg();
+            } else if (selected === optIdx && selected !== correctIdx) {
+              btn.classList.add("wrong");
+              statusIcon = getCrossSvg();
+            }
+          } else if (selected === optIdx) {
+            btn.classList.add("selected");
+          }
+
+          btn.innerHTML = `
+            <span class="option-letter">${letters[optIdx]}</span>
+            <span class="option-label">${optText}</span>
+            <span class="option-status-icon">${statusIcon}</span>
+          `;
+
+          btn.addEventListener("click", function () {
+            if (isSubmitted) return;
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          });
+
+          elOptionsList.appendChild(btn);
+        });
+
+        if (!isSubmitted && (allAnswered || (isLastQuestion && selected !== null))) {
+          elFinishPromptText.textContent = allAnswered
+            ? `Seluruh ${questions.length} soal telah terjawab. Lanjut untuk melihat nilai akhir?`
+            : `Kamu sudah di soal terakhir (${answeredCount}/${questions.length} terjawab).`;
+          elFinishPrompt.classList.add("visible");
+        } else {
+          elFinishPrompt.classList.remove("visible");
+        }
+
+        if (showKey) {
+          elFormulaText.innerHTML = `Konsep Kunci: ${item.formula}`;
+          elExplanationSteps.innerHTML = `<strong>Kunci (${letters[correctIdx]}):</strong> ${item.steps}`;
+          elExplanationBox.classList.add("visible");
+        } else {
+          elExplanationBox.classList.remove("visible");
+        }
+
+        elBtnPrev.disabled = currentIndex === 0;
+
+        if (isLastQuestion) {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.add("success");
+          elBtnNextLabel.textContent = "Lihat Nilai";
+        } else {
+          elBtnNext.disabled = false;
+          elBtnNext.classList.remove("success");
+          elBtnNextLabel.textContent = "Selanjutnya";
+        }
+
+        renderNavGrid();
+      }
+
+      elBtnPrev.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        }
+      });
+
+      elBtnNext.addEventListener("click", function () {
+        if (currentIndex < questions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        } else {
+          showResultScreen();
+        }
+      });
+
+      elBtnCheckSingle.addEventListener("click", function () {
+        revealedQuestions[currentIndex] = !revealedQuestions[currentIndex];
+        renderQuestion();
+      });
+
+      elBtnToggleStudy.addEventListener("click", function () {
+        studyMode = !studyMode;
+        elBtnToggleStudy.classList.toggle("active", studyMode);
+        elStudyBtnLabel.textContent = studyMode ? "Pembahasan Aktif" : "Pembahasan";
+        if (elResultScreen.classList.contains("visible")) {
+          returnToQuizReview(currentIndex);
+        } else {
+          renderQuestion();
+        }
+      });
+
+      elBtnHeaderGrade.addEventListener("click", showResultScreen);
+      elBtnPromptSeeScore.addEventListener("click", showResultScreen);
+      elBtnDrawerSeeScore.addEventListener("click", showResultScreen);
+
+      elBtnReviewAnswers.addEventListener("click", function () { returnToQuizReview(0); });
+      elBtnResetFromResult.addEventListener("click", resetAll);
+      elBtnDrawerReset.addEventListener("click", resetAll);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (elWelcomePopup.classList.contains("open")) {
+            closeWelcomePopup();
+            return;
+          }
+          if (elSidebarDrawer.classList.contains("mobile-open")) {
+            elSidebarDrawer.classList.remove("mobile-open");
+            return;
+          }
+        }
+        if (elWelcomePopup.classList.contains("open") || elResultScreen.classList.contains("visible")) return;
+
+        if (e.key === "ArrowRight") {
+          if (currentIndex < questions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+          } else {
+            showResultScreen();
+          }
+        } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
+        } else if (!isSubmitted && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          const keyUpper = e.key.toUpperCase();
+          const optIdx = letters.indexOf(keyUpper);
+          if (optIdx !== -1) {
+            userAnswers[currentIndex] = optIdx;
+            updateProgress();
+            renderQuestion();
+          }
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        openWelcomePopup();
+      });
+
+      updateProgress();
+      renderQuestion();
+    })();
+  </script>
+</body>
+</html>
