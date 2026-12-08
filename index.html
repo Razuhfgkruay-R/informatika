@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Latihan Soal PSAS Informatika Kelas XII - PG</title>
+  <title>Latihan Soal PSAS TIK Kelas XII - PG</title>
   <style>
     :root {
       --bg-base: #e0e5ec;
@@ -220,89 +220,52 @@
       box-shadow: var(--neu-out-sm);
     }
 
-    /* Question Image Frame */
-    .question-image-box {
+    /* Visual / Diagram Box */
+    .visual-box {
       display: none;
       margin-bottom: 18px;
-      padding: 16px;
+      padding: 16px 18px;
       border-radius: var(--radius-md);
       background: var(--bg-surface);
       box-shadow: var(--neu-in-sm);
-      text-align: center;
+      border-left: 3.5px solid var(--accent);
     }
 
-    .question-image-box.visible {
+    .visual-box.visible {
       display: block;
     }
 
-    .question-image-box img {
-      max-width: 240px;
-      max-height: 170px;
-      width: auto;
-      height: auto;
-      margin: 0 auto;
-      border-radius: 10px;
-      display: block;
-      object-fit: contain;
+    .visual-header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
     }
 
-    .image-fallback-note {
-      display: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      padding: 12px;
-    }
-
-    /* Code Snippet Block */
-    .code-snippet {
-      margin-top: 12px;
-      margin-bottom: 12px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--bg-surface);
-      box-shadow: var(--neu-in-sm);
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: #1e293b;
-      line-height: 1.55;
-      white-space: pre-wrap;
+    .visual-body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
       overflow-x: auto;
     }
 
+    .visual-body svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .question-text {
-      font-size: 1.03rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 22px;
       line-height: 1.7;
-    }
-
-    .statement-list {
-      margin-top: 12px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      box-shadow: var(--neu-in-sm);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.93rem;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .statement-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .statement-roman {
-      font-weight: 700;
-      color: var(--accent);
-      min-width: 26px;
-      flex-shrink: 0;
     }
 
     /* Options List */
@@ -372,7 +335,7 @@
     }
 
     .option-label {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 500;
       flex: 1;
       word-break: break-word;
@@ -821,11 +784,6 @@
       box-shadow: var(--neu-out);
     }
 
-    sup {
-      font-size: 0.72em;
-      line-height: 0;
-    }
-
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -924,14 +882,9 @@
       }
 
       .question-text {
-        font-size: 0.96rem;
+        font-size: 0.98rem;
         line-height: 1.65;
         margin-bottom: 18px;
-      }
-
-      .statement-list {
-        font-size: 0.87rem;
-        padding: 12px 13px;
       }
 
       .options-list {
@@ -957,7 +910,7 @@
       }
 
       .option-label {
-        font-size: 0.89rem;
+        font-size: 0.9rem;
       }
 
       .card-footer {
@@ -1107,11 +1060,12 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="16 18 22 12 16 6"></polyline>
             <polyline points="8 6 2 12 8 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Latihan PSAS Informatika XII</h1>
-          <p>50 Soal &bull; Algoritma, C/C++, Algoritma Kalimat &amp; Flowchart</p>
+          <h1>Latihan PSAS TIK Kelas XII</h1>
+          <p>50 Soal &bull; Algoritma, Bahasa Pemrograman, C++ &amp; Flowchart</p>
         </div>
       </div>
 
@@ -1173,9 +1127,9 @@
         <span class="score-sub">Nilai Akhir</span>
       </div>
       <div class="grade-predicate" id="gradePredicate">Evaluasi Selesai</div>
-      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan Soal</h2>
+      <h2 style="font-size: 1.2rem; margin-bottom: 6px;">Rekap Hasil Latihan Soal TIK</h2>
       <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 480px; margin: 0 auto;">
-        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau kunci jawaban beserta pembahasan setiap soal, atau ulangi latihan dengan urutan kelompok soal dan pilihan acak baru.
+        Kamu telah menyelesaikan sesi latihan. Gunakan tombol di bawah untuk meninjau kunci jawaban beserta pembahasan setiap soal, atau ulangi latihan dengan urutan soal dan pilihan acak baru.
       </p>
 
       <div class="result-stats-row">
@@ -1218,13 +1172,20 @@
       <section class="card">
         <div class="question-meta">
           <span class="badge" id="questionBadge">Soal 1 dari 50</span>
-          <span class="topic-tag" id="questionTopic">Algoritma &amp; Program</span>
+          <span class="topic-tag" id="questionTopic">Konsep Algoritma</span>
         </div>
 
-        <!-- Question Image Frame (Automatically shown for questions with imgBase) -->
-        <div class="question-image-box" id="questionImageBox">
-          <img id="questionImageEl" src="" alt="Ilustrasi Simbol Flowchart" draggable="false" />
-          <div class="image-fallback-note" id="imageFallbackNote"></div>
+        <!-- Visual / Illustration Box -->
+        <div class="visual-box" id="visualBox">
+          <div class="visual-header">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span id="visualTitle">Ilustrasi Soal</span>
+          </div>
+          <div class="visual-body" id="visualBody"></div>
         </div>
 
         <div class="question-text" id="questionText"></div>
@@ -1381,768 +1342,891 @@
       setInterval(detectDevTools, 1200);
 
       /* =========================================================
-         BANK SOAL TERKELOMPOK INFORMATIKA (k = (idx + 7) * 3)
+         ILUSTRASI SVG UNTUK SOAL BERGAMBAR (NO. 5, 6, 33, 46-50)
+         ========================================================= */
+      const visuals = {
+        swapCups: {
+          title: "Ilustrasi — Menukar Isi Gelas Teh & Kopi Menggunakan Gelas X",
+          svg: `
+            <svg width="360" height="230" viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#3b6ef6"/>
+                </marker>
+              </defs>
+              <!-- Step 1: Teh -> X -->
+              <text x="16" y="34" font-size="11" font-weight="700" fill="#5a677d">1. Teh &rarr; X</text>
+              <rect x="95" y="14" width="44" height="48" rx="6" stroke="#2d3748" stroke-width="2.2" fill="#f8fafc"/>
+              <text x="117" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#2d3748">X</text>
+
+              <path d="M210 24 Q 178 10 148 24" stroke="#3b6ef6" stroke-width="2.4" fill="none" marker-end="url(#arrowBlue)"/>
+
+              <rect x="215" y="14" width="44" height="48" rx="6" stroke="#2d3748" stroke-width="2.2" fill="#f8fafc"/>
+              <rect x="217" y="30" width="40" height="30" rx="4" fill="#f59e0b" fill-opacity="0.65"/>
+              <text x="237" y="49" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">teh</text>
+
+              <!-- Step 2: Kopi -> Gelas Teh -->
+              <text x="16" y="114" font-size="11" font-weight="700" fill="#5a677d">2. Kopi &rarr; Teh</text>
+              <rect x="95" y="92" width="44" height="48" rx="6" stroke="#2d3748" stroke-width="2.2" fill="#f8fafc"/>
+              <rect x="97" y="108" width="40" height="30" rx="4" fill="#475569" fill-opacity="0.8"/>
+              <text x="117" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">kopi</text>
+
+              <path d="M146 102 Q 178 88 208 102" stroke="#3b6ef6" stroke-width="2.4" fill="none" marker-end="url(#arrowBlue)"/>
+
+              <rect x="215" y="92" width="44" height="48" rx="6" stroke="#2d3748" stroke-width="2.2" fill="#f8fafc"/>
+              <text x="237" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">teh</text>
+
+              <!-- Step 3: X -> Gelas Kopi -->
+              <text x="16" y="192" font-size="11" font-weight="700" fill="#5a677d">3. X &rarr; Kopi</text>
+              <rect x="95" y="170" width="44" height="48" rx="6" stroke="#2d3748" stroke-width="2.2" fill="#f8fafc"/>
+              <text x="117" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#2d3748">kopi</text>
+
+              <path d="M210 180 Q 178 166 148 180" stroke="#3b6ef6" stroke-width="2.4" fill="none" marker-end="url(#arrowBlue)"/>
+
+              <rect x="215" y="170" width="44" height="48" rx="6" stroke="#2d3748" stroke-width="2.2" fill="#f8fafc"/>
+              <rect x="217" y="186" width="40" height="30" rx="4" fill="#f59e0b" fill-opacity="0.65"/>
+              <text x="237" y="205" text-anchor="middle" font-size="12" font-weight="700" fill="#2d3748">X</text>
+            </svg>
+          `
+        },
+        langLevel: {
+          title: "Diagram — Orientasi Bahasa Pemrograman",
+          svg: `
+            <svg width="380" height="175" viewBox="0 0 380 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrLang" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="#3b6ef6"/>
+                </marker>
+                <marker id="arrBi" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+                  <path d="M0,1 L6,3.5 L0,6 Z" fill="#5a677d"/>
+                </marker>
+              </defs>
+              <!-- Low Level -->
+              <text x="16" y="38" font-size="13" font-weight="700" fill="#2d3748">&bull; Low-Level Language</text>
+              <text x="26" y="55" font-size="11" font-style="italic" fill="#3b6ef6">(Bahasa Tingkat Rendah)</text>
+              <line x1="185" y1="40" x2="245" y2="40" stroke="#3b6ef6" stroke-width="3" marker-end="url(#arrLang)"/>
+              <rect x="256" y="16" width="96" height="46" rx="10" stroke="#2d3748" stroke-width="2" fill="#f8fafc"/>
+              <text x="304" y="43" text-anchor="middle" font-size="12" font-weight="700" fill="#2d3748">Mesin</text>
+
+              <!-- Orientation vertical indicator -->
+              <line x1="304" y1="68" x2="304" y2="108" stroke="#5a677d" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="314" y="92" font-size="11" font-weight="700" fill="#5a677d">Orientasi</text>
+
+              <!-- High Level -->
+              <text x="16" y="132" font-size="13" font-weight="700" fill="#2d3748">&bull; High-Level Language</text>
+              <text x="26" y="149" font-size="11" font-style="italic" fill="#3b6ef6">(Bahasa Tingkat Tinggi)</text>
+              <line x1="185" y1="134" x2="245" y2="134" stroke="#3b6ef6" stroke-width="3" marker-end="url(#arrLang)"/>
+              <rect x="256" y="112" width="96" height="46" rx="10" stroke="#2d3748" stroke-width="2" fill="#f8fafc"/>
+              <text x="304" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#2d3748">Manusia</text>
+            </svg>
+          `
+        },
+        symTerminator: {
+          title: "Simbol Flowchart",
+          svg: `
+            <svg width="240" height="90" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="20" width="160" height="50" rx="25" stroke="#2d3748" stroke-width="3" fill="#f8fafc"/>
+            </svg>
+          `
+        },
+        symDecision: {
+          title: "Simbol Flowchart",
+          svg: `
+            <svg width="240" height="110" viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="120,12 195,55 120,98 45,55" stroke="#2d3748" stroke-width="3" fill="#f8fafc"/>
+            </svg>
+          `
+        },
+        symFlow: {
+          title: "Simbol Flowchart",
+          svg: `
+            <svg width="240" height="80" viewBox="0 0 240 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="flowArr" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 Z" fill="#2d3748"/>
+                </marker>
+              </defs>
+              <line x1="45" y1="40" x2="185" y2="40" stroke="#2d3748" stroke-width="3.5" marker-end="url(#flowArr)"/>
+            </svg>
+          `
+        },
+        symProcess: {
+          title: "Simbol Flowchart",
+          svg: `
+            <svg width="240" height="90" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="20" width="160" height="50" rx="3" stroke="#2d3748" stroke-width="3" fill="#f8fafc"/>
+            </svg>
+          `
+        },
+        symIO: {
+          title: "Simbol Flowchart",
+          svg: `
+            <svg width="240" height="90" viewBox="0 0 240 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="62,20 202,20 178,70 38,70" stroke="#2d3748" stroke-width="3" fill="#f8fafc"/>
+            </svg>
+          `
+        }
+      };
+
+      /* =========================================================
+         BANK 50 SOAL TIK KELAS XII (k = kunci terenkripsi: (idx + 7) * 3)
          ========================================================= */
       const encodeKey = (idx) => (idx + 7) * 3;
       const decodeKey = (code) => Math.round(code / 3) - 7;
 
       const questionGroups = [
-        // KELOMPOK 1: Konsep Algoritma, Program, & Logika Dua Gelas (No. 1–6)
+        // KELOMPOK 1: Konsep Dasar Algoritma & Program (No. 1 - 6)
         {
-          groupId: "algoritma-dasar",
+          groupId: "konsep-algoritma",
           shuffleWithin: true,
           items: [
             {
-              topic: "Algoritma & Program",
-              q: "Dalam mempelajari pemrograman komputer, langkah pertama yang harus dipahami adalah konsep algoritma. Pengertian algoritma yang paling tepat adalah ....",
+              topic: "Konsep Dasar Algoritma",
+              q: "Algoritma adalah...",
               options: [
-                "Kumpulan kode angka biner 0 dan 1 yang hanya dapat dibaca oleh perangkat keras komputer secara langsung",
-                "Urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis untuk mendapatkan hasil yang benar",
-                "Aplikasi khusus pada komputer yang berfungsi untuk menerjemahkan bahasa manusia ke dalam bahasa mesin",
-                "Gambar bagan yang menunjukkan hubungan antarperangkat keras seperti monitor, keyboard, dan CPU",
-                "Kumpulan perintah baku dalam bahasa C++ yang wajib ditulis sebelum membuat sebuah aplikasi"
+                "Urutan langkah-langkah logis untuk menyelesaikan masalah secara sistematis",
+                "Bahasa khusus untuk menggambar desain computer",
+                "Kumpulan perangkat keras untuk mengolah data",
+                "Hasil akhir dari proses pencetakan dokumen",
+                "Program yang hanya dapat dijalankan tanpa instruksi"
               ],
-              k: encodeKey(1),
+              k: encodeKey(0),
               formula: "Definisi Algoritma",
-              steps: "Algoritma adalah urutan langkah-langkah logis penyelesaian masalah yang disusun secara sistematis (atau urutan logis pengambilan keputusan untuk pemecahan masalah). Pilihan lain merujuk pada bahasa mesin, kompiler, diagram perangkat keras, dan sintaks program."
+              steps: "Algoritma merupakan urutan langkah-langkah logis dan terurut yang disusun secara sistematis untuk memecahkan suatu permasalahan atau mencapai tujuan tertentu."
             },
             {
-              topic: "Algoritma & Program",
-              q: "Pada pengertian algoritma disebutkan bahwa langkah-langkah penyelesaian masalah harus bersifat <em>\"logis\"</em>. Arti kata <em>\"logis\"</em> dalam konteks penyusunan algoritma tersebut adalah ....",
+              topic: "Konsep Dasar Algoritma",
+              q: "Kata \"logis\" dalam pengertian algoritma berarti...",
               options: [
-                "Langkah yang disusun harus menggunakan rumus matematika tingkat tinggi dan istilah bahasa Inggris",
-                "Proses pengerjaannya harus bisa diselesaikan oleh komputer dalam waktu kurang dari satu detik",
-                "Langkah-langkah tersebut harus benar dan masuk akal sesuai dengan logika manusia serta memberikan hasil yang tepat",
-                "Penulisannya wajib menggunakan aplikasi Dev C++ agar tidak terjadi kesalahan sistem",
-                "Setiap penyelesaian masalah harus selalu menggunakan minimal tiga wadah cadangan"
+                "Langkah dilakukan secara acak",
+                "Langkah benar dan sesuai dengan logika manusia",
+                "Langkah harus menggunakan bahasa inggris",
+                "Langkah selalu membutuhkan internet",
+                "Langkah hanya dapat dilakukan oleh computer"
+              ],
+              k: encodeKey(1),
+              formula: "Ciri Logis pada Algoritma",
+              steps: "Setiap langkah dalam algoritma harus masuk akal, dapat dinilai kebenarannya (benar atau salah), serta sesuai dengan nalar/logika manusia."
+            },
+            {
+              topic: "Konsep Dasar Algoritma",
+              q: "Program merupakan...",
+              options: [
+                "Urutan gambar yang menunjukkan alur kerja",
+                "Perangkat untuk menyimpan data",
+                "Perwujudan algoritma yang ditulis dalam bahasa pemrograman tertentu",
+                "Kode biner yang tidak dapat diubah",
+                "Sekumpulan simbol tanpa instruksi"
               ],
               k: encodeKey(2),
-              formula: "Makna Kata 'Logis' dalam Algoritma",
-              steps: "Kata <em>\"logis\"</em> dalam definisi algoritma bermakna bahwa langkah-langkah yang disusun harus benar sesuai dengan logika/akal sehat manusia dan mampu memberikan hasil yang benar/tepat untuk menyelesaikan masalah."
+              formula: "Definisi Program Komputer",
+              steps: "Program adalah bentuk implementasi atau perwujudan nyata dari sebuah algoritma yang dituliskan menggunakan sintaks bahasa pemrograman tertentu agar dapat dieksekusi komputer."
             },
             {
-              topic: "Algoritma & Program",
-              q: "Setelah menyusun algoritma, langkah selanjutnya adalah menuangkannya ke dalam bentuk program. Perbedaan mendasar antara <em>algoritma</em> dan <em>program</em> adalah ....",
+              topic: "Implementasi Algoritma",
+              q: "Contoh bahasa pemrograman yang akan digunakan dalam pembelajaran saat dan implementasi algoritma adalah...",
               options: [
-                "Algoritma hanya bisa digunakan untuk menghitung rumus matematika, sedangkan program untuk membuat gambar",
-                "Algoritma merupakan urutan langkah logis pemecahan masalah, sedangkan program adalah perwujudan algoritma yang ditulis dalam bahasa pemrograman tertentu",
-                "Algoritma ditulis menggunakan aplikasi Dev C++, sedangkan program ditulis di atas kertas menggunakan bahasa sehari-hari",
-                "Algoritma menggunakan simbol diagram alir, sedangkan program hanya menggunakan angka biner 0 dan 1",
-                "Algoritma dan program memiliki pengertian yang sama persis tanpa ada perbedaan bentuk"
-              ],
-              k: encodeKey(1),
-              formula: "Perbedaan Algoritma vs. Program",
-              steps: "Algoritma masih berupa konsep urutan langkah pemecahan masalah (bisa ditulis dengan kalimat atau diagram), sedangkan <strong>program</strong> adalah perwujudan atau implementasi nyata dari algoritma tersebut yang sudah ditulis menggunakan bahasa pemrograman tertentu seperti C++."
-            },
-            {
-              topic: "Logika Algoritma (Dua Gelas)",
-              q: "Perhatikan studi kasus logika berikut: Terdapat dua buah gelas, di mana Gelas pertama berisi <strong>teh</strong> dan Gelas kedua berisi <strong>kopi</strong>. Jika kita ingin menukar isi kedua gelas tersebut sehingga Gelas pertama berisi kopi dan Gelas kedua berisi teh, kita memerlukan satu gelas tambahan bernama Gelas X. Fungsi utama Gelas X dalam proses penukaran tersebut adalah sebagai ....",
-              options: [
-                "Wadah untuk mencampurkan teh dan kopi terlebih dahulu sebelum dipisahkan kembali",
-                "Alat ukur untuk memastikan takaran air teh dan air kopi memiliki volume yang sama",
-                "Tempat penyimpanan sementara (<em>temporary</em>) agar isi kedua gelas tidak tercampur saat dipindahkan",
-                "Wadah permanen yang akan menyimpan minuman kopi setelah seluruh proses selesai",
-                "Pengganti gelas teh yang sudah tidak digunakan lagi pada akhir langkah algoritma"
-              ],
-              k: encodeKey(2),
-              formula: "Logika Pertukaran Nilai (Swapping & Temporary)",
-              steps: "Dalam logika pemrograman, pertukaran dua nilai (<em>swapping</em>) membutuhkan satu variabel/tempat penyimpanan sementara (<em>temporary</em>). Pada kasus gelas teh dan kopi, Gelas X berfungsi menampung salah satu cairan sementara waktu agar teh dan kopi tidak tercampur saat dipindahkan."
-            },
-            {
-              topic: "Logika Algoritma (Dua Gelas)",
-              q: "Agar isi gelas <strong>teh</strong> dan gelas <strong>kopi</strong> dapat tertukar dengan benar menggunakan gelas cadangan <strong>X</strong>, urutan langkah logis yang harus dilakukan secara berurutan adalah ....",
-              options: [
-                "Siapkan gelas X &rarr; tuangkan kopi ke gelas teh &rarr; tuangkan teh ke gelas X &rarr; tuangkan isi gelas X ke gelas kopi",
-                "Siapkan gelas X &rarr; tuangkan teh ke gelas X &rarr; tuangkan kopi ke gelas teh &rarr; tuangkan gelas X yang berisi teh ke gelas kopi",
-                "Tuangkan teh ke gelas kopi &rarr; siapkan gelas X &rarr; tuangkan kopi ke gelas X &rarr; tuangkan isi gelas X ke gelas teh",
-                "Tuangkan kopi ke gelas X &rarr; tuangkan teh ke gelas X &rarr; siapkan gelas tambahan Y &rarr; pisahkan teh dan kopi",
-                "Siapkan gelas X &rarr; tuangkan teh ke gelas X &rarr; tuangkan isi gelas X ke gelas kopi &rarr; tuangkan kopi ke gelas teh"
-              ],
-              k: encodeKey(1),
-              formula: "Urutan Langkah Penukaran Isi Dua Gelas",
-              steps: "Urutan yang benar sesuai ilustrasi adalah: (1) Siapkan gelas cadangan X dalam keadaan kosong, (2) Tuangkan gelas berisi teh ke gelas X (sehingga gelas teh kosong), (3) Tuangkan gelas berisi kopi ke gelas teh yang sudah kosong (sehingga gelas kopi kosong), (4) Tuangkan gelas X yang berisi teh ke gelas kopi."
-            },
-            {
-              topic: "Logika Algoritma (Dua Gelas)",
-              q: "Apabila seseorang mencoba menukar isi gelas teh dan gelas kopi secara langsung tanpa menggunakan gelas cadangan X (langsung menuangkan teh ke gelas kopi), kesalahan logika yang terjadi pada proses tersebut adalah ....",
-              options: [
-                "Urutan langkah menjadi terlalu panjang sehingga memakan waktu lama",
-                "Kedua cairan akan tercampur dan nilai asli di dalam gelas kopi menjadi rusak atau hilang",
-                "Gelas teh akan pecah karena tidak memiliki ruang penyimpanan sementara",
-                "Algoritma tidak memiliki langkah penutup (<em>selesai</em>) yang jelas",
-                "Kedua gelas akan menjadi kosong secara bersamaan di akhir proses"
-              ],
-              k: encodeKey(1),
-              formula: "Dampak Penimpaan Nilai Tanpa Variabel Cadangan",
-              steps: "Jika tidak memakai wadah cadangan X dan langsung menuangkan teh ke gelas kopi, kedua minuman akan tercampur. Dalam pemrograman, hal ini sama dengan menimpa (<em>overwrite</em>) isi variabel sehingga data aslinya hilang/rusak."
-            }
-          ]
-        },
-
-        // KELOMPOK 2: Klasifikasi Bahasa Pemrograman & C/C++ (No. 7–17)
-        {
-          groupId: "bahasa-pemrograman-cpp",
-          shuffleWithin: true,
-          items: [
-            {
-              topic: "Klasifikasi Bahasa Pemrograman",
-              q: "Berdasarkan tingkat kedekatan bahasanya dengan mesin komputer atau manusia, klasifikasi bahasa pemrograman dibagi menjadi dua kelompok utama, yaitu ....",
-              options: [
-                "<em>Low-level language</em> (bahasa tingkat rendah) dan <em>high-level language</em> (bahasa tingkat tinggi)",
-                "<em>Visual language</em> (bahasa visual) dan <em>audio language</em> (bahasa suara)",
-                "<em>Simple language</em> (bahasa sederhana) dan <em>complex language</em> (bahasa rumit)",
-                "<em>Hardware language</em> (bahasa perangkat keras) dan <em>software language</em> (bahasa perangkat lunak)",
-                "<em>Natural language</em> (bahasa alami) dan <em>foreign language</em> (bahasa asing)"
-              ],
-              k: encodeKey(0),
-              formula: "Klasifikasi Bahasa Pemrograman",
-              steps: "Berdasarkan orientasinya, bahasa pemrograman diklasifikasikan menjadi dua tingkat utama: <em>Low-Level Language</em> (bahasa tingkat rendah yang dekat dengan mesin) dan <em>High-Level Language</em> (bahasa tingkat tinggi yang dekat dengan bahasa manusia)."
-            },
-            {
-              topic: "Klasifikasi Bahasa Pemrograman",
-              q: "Bahasa pemrograman tingkat rendah (<em>low-level language</em>) memiliki ciri khas utama dalam cara kerjanya, yaitu ....",
-              options: [
-                "Menggunakan kosakata bahasa Inggris sehari-hari sehingga sangat mudah dipahami oleh manusia",
-                "Berorientasi kepada mesin dan menggunakan kode biner yang hanya mengenal angka 0 dan 1",
-                "Membutuhkan waktu eksekusi paling lambat dibandingkan bahasa pemrograman lainnya",
-                "Hanya bisa digunakan untuk membuat tampilan grafis dan animasi pada halaman web",
-                "Tidak dapat dijalankan pada komputer modern karena sudah tidak mengenal sistem biner"
-              ],
-              k: encodeKey(1),
-              formula: "Ciri Low-Level Language (Bahasa Mesin)",
-              steps: "<em>Low-level language</em> atau bahasa mesin (<em>machine language</em>) berorientasi langsung kepada perangkat keras mesin komputer dan hanya menggunakan kode biner yang terdiri atas angka <code>0</code> dan <code>1</code>."
-            },
-            {
-              topic: "Klasifikasi Bahasa Pemrograman",
-              q: "Alasan utama mengapa program yang ditulis menggunakan <em>low-level language</em> (bahasa mesin) dapat dieksekusi dengan sangat cepat oleh komputer adalah karena ....",
-              options: [
-                "Struktur kalimatnya sudah menggunakan bahasa Indonesia yang baku dan singkat",
-                "Kodenya berorientasi langsung kepada mesin dalam bentuk kode biner sehingga tidak perlu diterjemahkan lagi secara rumit",
-                "Ukuran file programnya selalu lebih besar daripada program tingkat tinggi",
-                "Program tersebut otomatis memperbaiki kesalahannya sendiri tanpa bantuan programmer",
-                "Setiap perintahnya hanya terdiri atas satu huruf kapital dari tabel ASCII"
-              ],
-              k: encodeKey(1),
-              formula: "Kecepatan Eksekusi Low-Level Language",
-              steps: "Karena <em>low-level language</em> sudah menggunakan kode biner yang langsung dipahami oleh prosesor mesin tanpa melalui lapisan penerjemahan yang panjang, eksekusi programnya berjalan sangat cepat."
-            },
-            {
-              topic: "Klasifikasi Bahasa Pemrograman",
-              q: "Dalam tabel kode biner (<em>binary code</em>) yang dipelajari pada materi bahasa tingkat rendah, setiap karakter huruf memiliki kode biner 8-bit masing-masing. Jika huruf kapital <code>'A'</code> memiliki kode biner <code>01000001</code> dan <code>'B'</code> adalah <code>01000010</code>, maka kode biner untuk huruf kapital <code>'C'</code> adalah ....",
-              options: [
-                "<code>01000011</code>",
-                "<code>01000100</code>",
-                "<code>01000101</code>",
-                "<code>01100011</code>",
-                "<code>00110011</code>"
-              ],
-              k: encodeKey(0),
-              formula: "Representasi Kode Biner Karakter ASCII",
-              steps: "Mengacu pada tabel kode biner ASCII, urutan kode biner huruf kapital bertambah 1 nilai biner secara berurutan: <code>A = 01000001</code>, <code>B = 01000010</code>, dan <code>C = 01000011</code> (sedangkan <code>01100011</code> adalah untuk huruf kecil <code>'c'</code>)."
-            },
-            {
-              topic: "Klasifikasi Bahasa Pemrograman",
-              q: "Berbeda dengan bahasa tingkat rendah, bahasa pemrograman tingkat tinggi (<em>high-level language</em>) dirancang agar lebih ramah bagi pembuat program karena ....",
-              options: [
-                "Hanya menggunakan kombinasi angka 0 dan 1 pada setiap baris kodenya",
-                "Berorientasi langsung pada komponen fisik prosesor dan memori komputer",
-                "Berorientasi kepada bahasa manusia sehingga struktur perintahnya mudah dibaca dan dipahami",
-                "Tidak membutuhkan aplikasi apa pun untuk menulis maupun menjalankan programnya",
-                "Hanya dapat digunakan untuk menyelesaikan perhitungan penjumlahan sederhana"
-              ],
-              k: encodeKey(2),
-              formula: "Ciri High-Level Language",
-              steps: "<em>High-level language</em> (bahasa tingkat tinggi) berorientasi kepada bahasa manusia (menggunakan kata-kata bahasa Inggris yang umum seperti <code>if</code>, <code>else</code>, <code>return</code>), sehingga jauh lebih mudah dipelajari dan dipahami oleh manusia dibandingkan deretan kode biner."
-            },
-            {
-              topic: "Bahasa C dan C++",
-              q: "Bahasa pemrograman C++ merupakan salah satu contoh <em>high-level language</em> yang banyak digunakan untuk mengimplementasikan algoritma. Tokoh ilmuwan komputer yang mengembangkan bahasa pemrograman C++ adalah ....",
-              options: [
-                "Dennis Ritchie",
-                "Bjarne Stroustrup",
-                "Guido van Rossum",
-                "James Gosling",
-                "Mark Zuckerberg"
-              ],
-              k: encodeKey(1),
-              formula: "Pengembang Bahasa Pemrograman C++",
-              steps: "Bahasa pemrograman C++ dikembangkan oleh <strong>Bjarne Stroustrup</strong>. (Sebagai catatan: Dennis Ritchie adalah pencipta bahasa C, Guido van Rossum pencipta Python, dan James Gosling pencipta Java)."
-            },
-            {
-              topic: "Bahasa C dan C++",
-              q: "Sejarah mencatat bahwa bahasa pemrograman C++ mulai dikembangkan pada awal tahun 1980-an sebagai pengembangan dari bahasa pendahulunya. Tempat atau laboratorium tempat bahasa C++ pertama kali dikembangkan adalah ....",
-              options: [
-                "Microsoft Research",
-                "Bell Labs",
-                "Apple Park",
-                "IBM Research",
-                "Stanford Lab"
-              ],
-              k: encodeKey(1),
-              formula: "Sejarah Waktu & Tempat Pengembangan C++",
-              steps: "Bjarne Stroustrup mulai mengembangkan bahasa C++ pada <strong>awal tahun 1980-an</strong> di laboratorium <strong>Bell Labs</strong> sebagai pengembangan dan perluasan dari bahasa C."
-            },
-            {
-              topic: "Bahasa C dan C++",
-              q: "Bahasa C++ lahir sebagai pengembangan dan penyempurnaan dari salah satu bahasa pemrograman tertua yang sangat berpengaruh dalam dunia komputasi, yaitu bahasa ....",
-              options: [
-                "Python",
-                "Java",
-                "C",
-                "Pascal",
-                "HTML"
-              ],
-              k: encodeKey(2),
-              formula: "Bahasa Pemrograman Tertua (C)",
-              steps: "Bahasa <strong>C</strong> merupakan bahasa pemrograman tertua yang menjadi fondasi dasar pengembangan bahasa C++ (tanda <code>++</code> pada C++ sendiri melambangkan operator peningkatan dari bahasa C)."
-            },
-            {
-              topic: "Bahasa C dan C++",
-              q: "Untuk menulis, menyusun, dan menjalankan kode program dalam bahasa C++ pada komputer, perangkat lunak (aplikasi) yang digunakan sesuai dengan materi pembelajaran adalah ....",
-              options: [
-                "Dev C++",
-                "CorelDRAW",
-                "Adobe Photoshop",
-                "Microsoft Excel",
-                "CapCut"
-              ],
-              k: encodeKey(0),
-              formula: "Aplikasi Penulisan C++ (IDE)",
-              steps: "Sesuai kisi-kisi dan materi kelas, aplikasi IDE (<em>Integrated Development Environment</em>) yang digunakan untuk menulis, mengkompilasi, dan menjalankan kode bahasa C++ adalah <strong>Dev C++</strong>."
-            },
-            {
-              topic: "Bahasa C dan C++",
-              q: "Perhatikan contoh penulisan kode program dalam bahasa C++ berikut ini:<div class='code-snippet'>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; \"Hello SMA Muhammadiyah Beji\" &lt;&lt; endl;\n    return 0;\n}</div>Apabila kode program di atas dijalankan, hasil keluaran (<em>output</em>) yang akan muncul pada layar monitor adalah ....",
-              options: [
-                "<code>#include &lt;iostream&gt;</code>",
-                "<code>using namespace std;</code>",
-                "<code>Hello SMA Muhammadiyah Beji</code>",
-                "<code>int main()</code>",
-                "<code>return 0;</code>"
-              ],
-              k: encodeKey(2),
-              formula: "Analisis Keluaran (Output) Program C++",
-              steps: "Pada kode C++ tersebut, perintah <code>cout &lt;&lt; \"Hello SMA Muhammadiyah Beji\" &lt;&lt; endl;</code> bertugas mencetak teks yang berada di dalam tanda kutip ganda ke layar, sehingga output yang tampil adalah <code>Hello SMA Muhammadiyah Beji</code>."
-            },
-            {
-              topic: "Bahasa C dan C++",
-              q: "Pada potongan kode program C++ sebelumnya (<code>cout &lt;&lt; \"Hello SMA Muhammadiyah Beji\" &lt;&lt; endl;</code>), perintah yang berfungsi untuk menampilkan tulisan ke layar keluaran adalah ....",
-              options: [
-                "<code>#include</code>",
-                "<code>using namespace</code>",
-                "<code>cout</code>",
-                "<code>return 0</code>",
-                "<code>int main</code>"
-              ],
-              k: encodeKey(2),
-              formula: "Fungsi Perintah cout pada C++",
-              steps: "Perintah <code>cout</code> (dibaca <em>see-out</em>, singkatan dari <em>character output</em>) adalah perintah standar dalam bahasa C++ (bersama pustaka <code>&lt;iostream&gt;</code>) yang berfungsi untuk menampilkan keluaran ke layar monitor."
-            }
-          ]
-        },
-
-        // KELOMPOK 3: Tiga Cara Penulisan Algoritma (No. 18–22)
-        {
-          groupId: "cara-penulisan-algoritma",
-          shuffleWithin: true,
-          items: [
-            {
-              topic: "Cara Penulisan Algoritma",
-              q: "Sebelum algoritma diubah menjadi kode program yang utuh, terdapat tiga cara penulisan algoritma yang umum digunakan, yaitu ....",
-              options: [
-                "Algoritma kalimat, <em>flowchart</em> (diagram alir), dan bahasa pemrograman/<em>pseudocode</em>",
-                "Algoritma biner, tabel periodik, dan diagram lingkaran",
-                "Kalimat tanya, kalimat perintah, dan paragraf deskripsi",
-                "Kode ASCII, kode batang (<em>barcode</em>), dan kode QR",
-                "Diagram batang, grafik garis, dan peta pikiran"
-              ],
-              k: encodeKey(0),
-              formula: "3 Cara Penulisan Algoritma",
-              steps: "Terdapat tiga cara penulisan algoritma yang dipelajari, yaitu: (1) Algoritma Kalimat (bahasa natural), (2) <em>Flowchart</em> (diagram alir), dan (3) Bahasa Pemrograman / <em>Pseudocode</em>."
-            },
-            {
-              topic: "Cara Penulisan Algoritma",
-              q: "Salah satu cara penulisan algoritma adalah menggunakan <em>pseudocode</em>. Pengertian <em>pseudocode</em> yang tepat adalah ....",
-              options: [
-                "Penulisan algoritma menggunakan simbol-simbol gambar seperti oval dan belah ketupat",
-                "Penulisan algoritma menggunakan kode semu yang menyerupai struktur bahasa pemrograman tertentu agar mudah dipahami programmer",
-                "Penulisan algoritma yang hanya berisi deretan angka biner 0 dan 1",
-                "Penulisan algoritma menggunakan bahasa daerah sehari-hari tanpa urutan langkah",
-                "Penulisan algoritma dalam bentuk tabel keuangan untuk menghitung anggaran"
-              ],
-              k: encodeKey(1),
-              formula: "Pengertian Pseudocode",
-              steps: "<em>Pseudocode</em> (kode semu) adalah cara menuliskan algoritma menggunakan notasi atau struktur kode yang menyerupai bahasa pemrograman tertentu, tetapi tidak terikat secara kaku pada aturan sintaks kompiler sehingga lebih fleksibel dibaca manusia."
-            },
-            {
-              topic: "Cara Penulisan Algoritma",
-              q: "Perbedaan yang paling jelas antara <em>algoritma kalimat</em> dan <em>pseudocode</em> dalam penyajian langkah penyelesaian masalah adalah ....",
-              options: [
-                "Algoritma kalimat ditulis memakai simbol panah dan kotak, sedangkan <em>pseudocode</em> memakai paragraf cerita",
-                "Algoritma kalimat ditulis memakai bahasa sehari-hari (bahasa natural), sedangkan <em>pseudocode</em> ditulis memakai kode semu yang menyerupai sintaks bahasa pemrograman",
-                "Algoritma kalimat hanya bisa dijalankan di aplikasi Dev C++, sedangkan <em>pseudocode</em> dijalankan di kalkulator",
-                "Algoritma kalimat tidak membutuhkan urutan yang logis, sedangkan <em>pseudocode</em> harus diurutkan",
-                "Algoritma kalimat memakai bahasa mesin 0 dan 1, sedangkan <em>pseudocode</em> memakai bahasa Indonesia baku"
-              ],
-              k: encodeKey(1),
-              formula: "Perbedaan Algoritma Kalimat vs. Pseudocode",
-              steps: "Perbedaan utamanya terletak pada gaya bahasa: <strong>algoritma kalimat</strong> memakai kalimat bahasa sehari-hari (bahasa natural seperti Bahasa Indonesia), sedangkan <strong>pseudocode</strong> memakai kode semu yang formatnya sudah mirip dengan struktur kode bahasa pemrograman."
-            },
-            {
-              topic: "Cara Penulisan Algoritma",
-              q: "Perhatikan pernyataan-pernyataan mengenai penulisan algoritma berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Algoritma kalimat ditulis menggunakan bahasa sehari-hari yang mudah dipahami manusia.</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span><em>Flowchart</em> menggunakan simbol-simbol tertentu untuk menggambarkan alur proses.</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Algoritma kalimat wajib menggunakan tanda titik koma (<code>;</code>) di setiap akhir barisnya.</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Bahasa pemrograman digunakan untuk mengimplementasikan algoritma agar bisa dijalankan komputer.</span></div></div>Pernyataan yang benar ditunjukkan oleh nomor ....",
-              options: [
-                "1, 2, dan 3",
-                "1, 2, dan 4",
-                "1, 3, dan 4",
-                "2, 3, dan 4",
-                "Semua pernyataan benar"
-              ],
-              k: encodeKey(1),
-              formula: "Karakteristik Metode Penulisan Algoritma",
-              steps: "Pernyataan 1, 2, dan 4 benar sesuai konsep penulisan algoritma. Pernyataan 3 salah karena algoritma kalimat ditulis dengan bahasa sehari-hari biasa tanpa aturan sintaks khusus seperti tanda titik koma (<code>;</code>)."
-            },
-            {
-              topic: "Cara Penulisan Algoritma",
-              q: "Dalam alur pembuatan perangkat lunak, algoritma natural (kalimat) memiliki peran penting sebagai jembatan penghubung yang mengubah alur berpikir pembuat program, yaitu dari ....",
-              options: [
-                "Kode biner &rarr; perangkat keras &rarr; monitor",
-                "Ide &rarr; logika &rarr; implementasi",
-                "Gambar &rarr; video &rarr; suara",
-                "Masalah &rarr; kebingungan &rarr; kesalahan",
-                "Perangkat lunak &rarr; sistem operasi &rarr; jaringan"
-              ],
-              k: encodeKey(1),
-              formula: "Fungsi Jembatan Algoritma Natural",
-              steps: "Sesuai materi, algoritma natural berfungsi sebagai jembatan alur berpikir dari <strong>ide &rarr; logika &rarr; implementasi</strong>. Ide awal disusun menjadi logika yang urut dalam bentuk kalimat/bagan sebelum diimplementasikan menjadi kode program."
-            }
-          ]
-        },
-
-        // KELOMPOK 4: Algoritma Kalimat / Natural (No. 23–34)
-        {
-          groupId: "algoritma-kalimat",
-          shuffleWithin: true,
-          items: [
-            {
-              topic: "Algoritma Kalimat",
-              q: "Algoritma kalimat sering disebut juga sebagai <em>algoritma natural</em> karena cara penulisannya yang ....",
-              options: [
-                "Menggunakan bahasa sehari-hari (seperti Bahasa Indonesia) yang alami dan mudah dipahami tanpa terikat sintaks khusus pemrograman",
-                "Hanya digunakan untuk menyelesaikan perhitungan yang berkaitan dengan fenomena alam",
-                "Dibuat secara otomatis oleh komputer tanpa perlu dipikirkan oleh manusia",
-                "Menggunakan gambar-gambar pemandangan sebagai simbol langkah kerjanya",
-                "Tidak memiliki aturan urutan dari langkah awal hingga langkah akhir"
-              ],
-              k: encodeKey(0),
-              formula: "Definisi Algoritma Natural",
-              steps: "Disebut <em>algoritma natural</em> karena ditulis menggunakan bahasa alami/sehari-hari manusia (contohnya Bahasa Indonesia) yang mudah dipahami oleh siapa saja tanpa membutuhkan sintaks khusus bahasa pemrograman."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Berikut ini yang merupakan salah satu ciri utama dari <em>algoritma kalimat</em> adalah ....",
-              options: [
-                "Menggunakan sintaks khusus dan tanda kurung kurawal <code>{ }</code> seperti bahasa C++",
-                "Langkah-langkahnya ditulis secara sederhana, urut, sistematis, dan tidak ambigu",
-                "Hanya boleh ditulis menggunakan singkatan bahasa Inggris teknis",
-                "Menggunakan simbol jajar genjang untuk setiap proses pemasukan data",
-                "Sulit untuk dikembangkan lebih lanjut menjadi <em>flowchart</em> maupun kode program"
-              ],
-              k: encodeKey(1),
-              formula: "Ciri-Ciri Algoritma Kalimat",
-              steps: "Ciri-ciri algoritma kalimat meliputi: menggunakan bahasa sehari-hari, langkah sederhana dan sistematis (urut serta tidak ambigu), menggambarkan proses logis, memakai kata kunci aksi, dan mudah dikembangkan ke bentuk lain."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Dalam penyusunan algoritma kalimat, setiap instruksi harus ditulis dengan kalimat yang jelas dan <strong>tidak ambigu</strong>. Arti dari syarat <em>\"tidak ambigu\"</em> tersebut adalah ....",
-              options: [
-                "Kalimat instruksi harus ditulis sepanjang satu paragraf penuh agar terlihat lengkap",
-                "Setiap langkah tidak boleh memiliki makna ganda atau menimbulkan penafsiran yang membingungkan pembaca",
-                "Setiap baris perintah wajib menggunakan istilah bahasa pemrograman tingkat rendah",
-                "Pembaca dibebaskan menafsirkan sendiri urutan langkah mana yang ingin dikerjakan lebih dulu",
-                "Setiap langkah harus selalu memiliki pilihan jawaban Ya dan Tidak"
-              ],
-              k: encodeKey(1),
-              formula: "Syarat Tidak Ambigu pada Algoritma",
-              steps: "Kata <em>\"tidak ambigu\"</em> berarti setiap kalimat langkah kerja harus jelas, lugas, dan memiliki satu arti yang pasti sehingga tidak menimbulkan penafsiran ganda atau membingungkan orang yang menjalankannya."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Untuk menegaskan tindakan nyata yang harus dilakukan pada setiap langkah algoritma kalimat, penulisan instruksi biasanya diawali dengan kata kunci aksi (<em>kata kerja</em>). Kelompok kata berikut yang seluruhnya termasuk kata kunci aksi dalam algoritma kalimat adalah ....",
-              options: [
-                "<em>Masukkan, Hitung, Bandingkan, Tampilkan, Ulangi</em>",
-                "<em>Cepat, Lambat, Logis, Sistematis, Rapi</em>",
-                "<em>Monitor, Keyboard, Mouse, Printer, CPU</em>",
-                "<em>Oval, Persegi, Panah, Lingkaran, Belah Ketupat</em>",
-                "<em>Biner, Desimal, Oktal, Heksadesimal, ASCII</em>"
-              ],
-              k: encodeKey(0),
-              formula: "Kata Kunci Aksi (Action Verbs)",
-              steps: "Dalam materi Algoritma Kalimat, dicontohkan lima kata kunci aksi (kata kerja di awal kalimat) yang umum dipakai, yaitu: <strong>Masukkan, Hitung, Bandingkan, Tampilkan, dan Ulangi</strong>."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Perhatikan urutan algoritma kalimat untuk menghitung luas persegi panjang berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Mulai</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span><strong>Masukkan</strong> nilai panjang (<em>p</em>) dan nilai lebar (<em>l</em>)</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span><strong>Hitung</strong> luas dengan rumus <em>p &times; l</em></span></div><div class='statement-row'><span class='statement-roman'>4.</span><span><strong>Tampilkan</strong> hasil perhitungan luas ke layar</span></div><div class='statement-row'><span class='statement-roman'>5.</span><span>Selesai</span></div></div>Pada algoritma di atas, kata kunci aksi yang menunjukkan proses pengolahan atau perhitungan data terdapat pada langkah nomor ....",
-              options: [
-                "1",
-                "2",
-                "3",
-                "4",
-                "5"
-              ],
-              k: encodeKey(2),
-              formula: "Identifikasi Kata Kerja Aksi Pemrosesan",
-              steps: "Pada langkah 3 tertulis <em>\"Hitung luas dengan rumus p &times; l\"</em>. Kata kunci aksi <strong>\"Hitung\"</strong> menunjukkan proses pengolahan/kalkulasi data (langkah 2 adalah input, langkah 4 adalah output)."
-            },
-            {
-              topic: "Algoritma Kalimat (Studi Kasus)",
-              q: "Perhatikan contoh algoritma natural ketika seseorang menelepon berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Mengangkat gagang telepon dan mendengarkan nada panggil.</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span>Memutar nomor telepon yang dituju.</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Apakah ada jawaban?<br>a. Jika ada jawaban, tanyakan apakah orang yang dituju ada? (a1. Jika ada, lakukan pembicaraan; a2. Jika tidak ada, titip pesan dan tutup pembicaraan).<br>b. Jika tidak ada jawaban, kerjakan langkah 4.</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Letakkan gagang telepon, tutup dan selesai.</span></div></div>Berdasarkan alur algoritma di atas, apabila nomor telepon sudah diputar tetapi <strong>tidak ada jawaban</strong> dari penerima telepon, tindakan yang harus dilakukan adalah ....",
-              options: [
-                "Mengulang memutar nomor telepon sebanyak lima kali",
-                "Langsung menitipkan pesan meskipun telepon tidak diangkat",
-                "Menanyakan apakah orang yang dituju sedang berada di tempat",
-                "Mengerjakan langkah 4, yaitu meletakkan gagang telepon, tutup, dan selesai",
-                "Tetap menunggu sampai ada orang lain yang mengangkat telepon"
+                "HTML",
+                "CSS",
+                "SQL",
+                "C++.",
+                "XML"
               ],
               k: encodeKey(3),
-              formula: "Pembacaan Alur Percabangan Algoritma Natural",
-              steps: "Mengikuti alur percabangan pada langkah nomor 3 poin <strong>b</strong>: <em>\"Jika tidak ada jawaban, kerjakan langkah 4\"</em>, di mana langkah 4 berisi instruksi <em>\"Letakkan gagang telepon, tutup dan selesai\"</em>."
+              formula: "Bahasa Pemrograman Implementasi Algoritma",
+              steps: "C++ merupakan bahasa pemrograman umum (<i>general-purpose programming language</i>) yang digunakan dalam pembelajaran algoritma dan pemrograman, sedangkan HTML/XML adalah bahasa markup, CSS bahasa gaya tampilan, dan SQL bahasa kueri basis data."
             },
             {
-              topic: "Algoritma Kalimat (Studi Kasus)",
-              q: "Masih berdasarkan contoh algoritma natural menelepon (Langkah 3a: <em>Jika ada jawaban, tanyakan apakah orang yang dituju ada? a1. Jika ada, lakukan pembicaraan; a2. Jika tidak ada, titip pesan dan tutup pembicaraan</em>), apabila telepon <strong>diangkat (ada jawaban)</strong>, namun <strong>orang yang dituju tidak ada</strong> di tempat, maka tindakan yang sesuai dengan urutan algoritma tersebut adalah ....",
+              topic: "Logika Algoritma (Pertukaran Nilai)",
+              visualKey: "swapCups",
+              q: "Perhatikan gambar berikut!<br>Dalam contoh menukar isi gelas berisi teh dan kopi, fungsi gelas cadangan X adalah...",
               options: [
-                "Langsung meletakkan gagang telepon tanpa berbicara sepatah kata pun",
-                "Tetap melakukan pembicaraan panjang lebar dengan siapa saja yang mengangkat",
-                "Menitipkan pesan kepada penerima telepon lalu menutup pembicaraan",
-                "Kembali ke langkah nomor 1 untuk mendengarkan nada panggil ulang",
-                "Memutar nomor telepon lain secara acak"
-              ],
-              k: encodeKey(2),
-              formula: "Percabangan Bersarang (Nested Condition)",
-              steps: "Mengikuti alur percabangan pada langkah nomor 3 poin <strong>a</strong> lalu masuk ke sub-poin <strong>a2</strong>: <em>\"Jika tidak ada, titip pesan dan tutup pembicaraan\"</em>."
-            },
-            {
-              topic: "Algoritma Kalimat (Studi Kasus)",
-              q: "Perhatikan langkah-langkah algoritma kalimat untuk membuat es teh manis yang disusun secara acak berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>(1)</span><span>Aduk campuran teh, gula, dan air panas hingga gula larut sempurna.</span></div><div class='statement-row'><span class='statement-roman'>(2)</span><span>Siapkan gelas, teh celup, gula pasir, air panas, dan es batu.</span></div><div class='statement-row'><span class='statement-roman'>(3)</span><span>Masukkan es batu secukupnya ke dalam gelas dan es teh manis siap disajikan.</span></div><div class='statement-row'><span class='statement-roman'>(4)</span><span>Masukkan teh celup dan gula ke dalam gelas, lalu tuangkan air panas.</span></div><div class='statement-row'><span class='statement-roman'>(5)</span><span>Angkat kantong teh celup setelah air berubah warna menjadi cokelat pekat.</span></div></div>Urutan algoritma kalimat yang paling logis dan sistematis untuk membuat es teh manis adalah ....",
-              options: [
-                "(2) – (4) – (1) – (5) – (3)",
-                "(2) – (4) – (5) – (1) – (3)",
-                "(4) – (2) – (5) – (1) – (3)",
-                "(2) – (1) – (4) – (5) – (3)",
-                "(5) – (2) – (4) – (1) – (3)"
+                "Menampung kopi secara permanen",
+                "Menjadi tempat sementara untuk teh",
+                "Mengukur jumlah teh",
+                "Membersihkan kedua gelas",
+                "Mengganti fungsi gelas kopi"
               ],
               k: encodeKey(1),
-              formula: "Pengurutan Langkah Sistematis",
-              steps: "Urutan yang paling masuk akal secara logika pembuatan es teh manis: siapkan seluruh bahan dan alat (2) &rarr; masukkan teh celup dan gula lalu seduh dengan air panas agar teh larut (4) &rarr; angkat kantong teh celup setelah warna pas (5) &rarr; aduk hingga gula larut sempurna (1) &rarr; tambahkan es batu dan sajikan (3)."
+              formula: "Variabel Sementara (Temporary Variable)",
+              steps: "Dalam algoritma pertukaran dua nilai (<i>swap</i>), gelas X berperan sebagai variabel penampung sementara (<i>temp</i>) untuk menyimpan isi gelas teh sebelum gelas teh diisi oleh kopi."
             },
             {
-              topic: "Algoritma Kalimat (Studi Kasus)",
-              q: "Seorang siswa menuliskan potongan algoritma kalimat untuk mengirimkan pesan WhatsApp kepada teman sebagai berikut:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Buka aplikasi WhatsApp di ponsel.</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span>Pilih kontak teman yang akan dikirimi pesan.</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Tekan ikon kirim (<em>Send</em>).</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Ketik isi pesan yang ingin disampaikan.</span></div></div>Kesalahan penyusunan algoritma kalimat pada langkah di atas terletak pada ....",
+              topic: "Logika Algoritma (Pertukaran Nilai)",
+              visualKey: "swapCups",
+              q: "Perhatikan gambar berikut!<br>Setelah teh dipindahkan ke gelas X, langkah berikutnya yang benar adalah...",
               options: [
-                "Penggunaan bahasa Indonesia yang terlalu sederhana",
-                "Urutan langkah 3 dan langkah 4 terbalik sehingga tidak logis jika dijalankan",
-                "Tidak adanya simbol belah ketupat untuk memilih kontak teman",
-                "Tidak dituliskannya kode biner dari isi pesan yang dikirim",
-                "Langkah terlalu sedikit sehingga pesan tidak akan terkirim"
-              ],
-              k: encodeKey(1),
-              formula: "Evaluasi Urutan Logis Instruksi",
-              steps: "Secara logika urutan waktu, isi pesan harus diketik terlebih dahulu baru kemudian menekan tombol kirim (<em>Send</em>). Pada soal, langkah 3 dan 4 terbalik sehingga tidak sistematis jika dijalankan."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Perhatikan kalimat instruksi dalam sebuah resep algoritma berikut:<br><em>\"Masukkan garam secukupnya dan masak sebentar saja sampai terasa pas.\"</em><br>Ditinjau dari ciri-ciri algoritma kalimat yang baik, kalimat instruksi di atas dinilai kurang tepat karena ....",
-              options: [
-                "Menggunakan kata kerja <em>\"Masukkan\"</em> di awal kalimat",
-                "Mengandung kata yang bersifat ambigu (<em>\"secukupnya\"</em>, <em>\"sebentar\"</em>, <em>\"pas\"</em>) sehingga ukurannya tidak pasti",
-                "Tidak ditulis menggunakan bahasa pemrograman tingkat tinggi seperti C++",
-                "Langkahnya terlalu sistematis dan mudah ditebak hasilnya",
-                "Tidak memiliki tanda titik koma di akhir kalimat"
-              ],
-              k: encodeKey(1),
-              formula: "Identifikasi Kalimat Ambigu",
-              steps: "Kata <em>\"secukupnya\"</em>, <em>\"sebentar\"</em>, dan <em>\"pas\"</em> bersifat relatif dan tidak memiliki ukuran yang pasti. Dalam algoritma kalimat, hal ini melanggar aturan <strong>tidak ambigu</strong> karena setiap orang bisa menafsirkan takaran yang berbeda-beda."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Salah satu keunggulan algoritma kalimat adalah sifatnya yang <em>\"mudah dikembangkan ke bentuk lain\"</em>. Maksud dari pernyataan tersebut adalah ....",
-              options: [
-                "Algoritma kalimat dapat langsung dicetak menjadi perangkat keras komputer",
-                "Urutan langkah dalam algoritma kalimat dapat dengan mudah diterjemahkan menjadi <em>pseudocode</em>, <em>flowchart</em>, atau kode program",
-                "Algoritma kalimat tidak memerlukan proses pemikiran logis sebelum ditulis",
-                "Algoritma kalimat otomatis berubah menjadi aplikasi tanpa perlu diketik ulang",
-                "Algoritma kalimat hanya bisa diubah menjadi diagram lingkaran"
-              ],
-              k: encodeKey(1),
-              formula: "Pengembangan Algoritma Kalimat",
-              steps: "Karena alur logikanya sudah tersusun rapi dalam bahasa sehari-hari, algoritma kalimat dapat dengan mudah diterjemahkan ke tahap berikutnya, baik menjadi <em>pseudocode</em>, digambar menjadi <em>flowchart</em>, maupun diketik menjadi program komputer."
-            },
-            {
-              topic: "Algoritma Kalimat",
-              q: "Perhatikan algoritma kalimat penentuan predikat kelulusan berikut ini:<div class='statement-list'><div class='statement-row'><span class='statement-roman'>1.</span><span>Mulai</span></div><div class='statement-row'><span class='statement-roman'>2.</span><span>Masukkan nilai akhir siswa</span></div><div class='statement-row'><span class='statement-roman'>3.</span><span>Bandingkan nilai akhir dengan batas KKM yaitu 75</span></div><div class='statement-row'><span class='statement-roman'>4.</span><span>Jika nilai akhir lebih besar atau sama dengan 75 (&ge; 75), tampilkan keterangan <code>\"Lulus\"</code>. Jika kurang dari 75, tampilkan keterangan <code>\"Tidak Lulus\"</code></span></div><div class='statement-row'><span class='statement-roman'>5.</span><span>Selesai</span></div></div>Apabila seorang siswa mendapatkan nilai akhir tepat <strong>75</strong>, hasil keluaran yang ditampilkan oleh algoritma tersebut adalah ....",
-              options: [
-                "<code>\"Lulus\"</code> karena nilai 75 memenuhi syarat lebih besar atau sama dengan 75",
-                "<code>\"Tidak Lulus\"</code> karena nilainya harus di atas 75",
-                "Program berhenti tanpa menampilkan keterangan apa pun",
-                "Kembali ke langkah 2 untuk memasukkan nilai ulang",
-                "Menampilkan kedua keterangan secara bersamaan"
+                "Menuangkan kopi ke gelas teh",
+                "Menuangkan teh kembali ke gelas semula",
+                "Membuang isi gelas kopi",
+                "Mengisi gelas x dengan air",
+                "Menutup kedua gelas"
               ],
               k: encodeKey(0),
-              formula: "Evaluasi Kondisi Batas (&ge;)",
-              steps: "Syarat kelulusan pada langkah 4 menggunakan tanda pertidaksamaan lebih besar atau sama dengan 75 (&ge; 75). Karena nilai 75 termasuk ke dalam batas syarat tersebut, maka keluaran yang tampil adalah <code>\"Lulus\"</code>."
+              formula: "Urutan Algoritma Swap (Tukar Isi)",
+              steps: "Setelah gelas teh kosong karena isinya dipindah ke gelas X, langkah kedua adalah menuangkan kopi dari gelas kopi ke gelas teh yang sudah kosong, lalu terakhir menuangkan teh dari gelas X ke gelas kopi."
             }
           ]
         },
 
-        // KELOMPOK 5: Flowchart — Pengertian, Kelompok Simbol, Simbol Bergambar, & Alur (No. 35–50)
+        // KELOMPOK 2: Klasifikasi Bahasa Pemrograman (No. 7 - 11 & 33, 36, 37)
         {
-          groupId: "flowchart-materi",
+          groupId: "klasifikasi-bahasa",
           shuffleWithin: true,
           items: [
             {
-              topic: "Flowchart (Pengertian)",
-              q: "Selain menggunakan kalimat dan kode, algoritma juga dapat disajikan secara visual dalam bentuk <em>flowchart</em>. Pengertian <em>flowchart</em> (diagram alir) yang paling tepat adalah ....",
+              topic: "Bahasa Tingkat Rendah",
+              q: "Bahasa tingkat rendah (low-level language) merupakan bahasa pemrograman yang berorientasi kepada...",
               options: [
-                "Daftar urutan kode biner 0 dan 1 yang disusun dalam bentuk tabel baris dan kolom",
-                "Bagan atau diagram yang menggambarkan urutan langkah dan hubungan antarproses secara visual menggunakan simbol-simbol tertentu",
-                "Kumpulan teks perintah dalam bahasa C++ yang ditulis di aplikasi Dev C++",
-                "Catatan penjelasan program yang ditulis dalam bentuk paragraf panjang tanpa gambar",
-                "Perangkat keras komputer yang berfungsi menampilkan gambar ke layar monitor"
-              ],
-              k: encodeKey(1),
-              formula: "Definisi Flowchart (Diagram Alir)",
-              steps: "<em>Flowchart</em> (diagram alir) adalah bagan yang menggambarkan urutan langkah kerja dan hubungan antarproses secara visual dengan menggunakan simbol-simbol standar tertentu."
-            },
-            {
-              topic: "Flowchart (Kelompok Simbol)",
-              q: "Simbol-simbol yang digunakan dalam pembuatan <em>flowchart</em> dikelompokkan menjadi tiga kelompok utama berdasarkan fungsinya, yaitu ....",
-              options: [
-                "<em>Flow direction symbols</em>, <em>processing symbols</em>, dan <em>input-output symbols</em>",
-                "<em>Start symbols</em>, <em>middle symbols</em>, dan <em>stop symbols</em>",
-                "<em>Hardware symbols</em>, <em>software symbols</em>, dan <em>brainware symbols</em>",
-                "<em>Text symbols</em>, <em>number symbols</em>, dan <em>image symbols</em>",
-                "<em>Low-level symbols</em>, <em>medium-level symbols</em>, dan <em>high-level symbols</em>"
-              ],
-              k: encodeKey(0),
-              formula: "3 Kelompok Simbol Flowchart",
-              steps: "Sesuai kisi-kisi materi, simbol-simbol dalam <em>flowchart</em> dikelompokkan menjadi tiga kelompok utama, yaitu: <em>Flow direction symbols</em> (penghubung alur), <em>Processing symbols</em> (pemrosesan), dan <em>Input-output symbols</em> (masukan dan keluaran)."
-            },
-            {
-              topic: "Flowchart (Kelompok Simbol)",
-              q: "Kelompok simbol <em>flow direction symbols</em> (seperti garis dengan tanda panah) memiliki peran penting dalam sebuah <em>flowchart</em>, yaitu untuk ....",
-              options: [
-                "Menunjukkan perhitungan rumus matematika yang diproses oleh komputer",
-                "Menandai titik dimulainya suatu algoritma dan titik berakhirnya proses",
-                "Menghubungkan alur antara simbol satu dengan simbol lainnya (<em>connecting line</em>) serta menunjukkan arah aliran proses",
-                "Menyatakan pemasukan data dari keyboard secara manual oleh pengguna",
-                "Mengambil keputusan berdasarkan dua kondisi pilihan Ya dan Tidak"
+                "Bahasa manusia",
+                "Desain grafis",
+                "Mesin",
+                "Komunikasi sosial",
+                "Pengolahan kata"
               ],
               k: encodeKey(2),
-              formula: "Fungsi Flow Direction Symbols",
-              steps: "<em>Flow direction symbols</em> (simbol garis berpanah atau <em>connecting line</em>) berfungsi untuk menghubungkan antara simbol yang satu dengan simbol lainnya serta menunjukkan arah aliran proses dari awal hingga akhir."
+              formula: "Orientasi Low-Level Language",
+              steps: "<i>Low-level language</i> (seperti bahasa mesin dan <i>assembly</i>) dirancang mendekati arsitektur perangkat keras sehingga berorientasi langsung pada mesin."
             },
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-38",
-              imgAlt: "Simbol Oval (Terminator Symbol)",
-              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>oval</strong> (persegi panjang dengan kedua ujung melengkung) di atas. Simbol yang berfungsi untuk menandai permulaan (<em>Start</em>) atau akhir (<em>Stop</em>) dari suatu kegiatan ini disebut ....",
+              topic: "Bahasa Tingkat Rendah",
+              q: "Bahasa tingkat rendah dalam materi menggunakan kode biner yang terdiri atas...",
               options: [
-                "<em>Processing Symbol</em>",
-                "<em>Decision Symbol</em>",
-                "<em>Terminator Symbol</em>",
-                "<em>Input-Output Symbol</em>",
-                "<em>Connector Symbol</em>"
+                "Angka 1 dan 2",
+                "Huruf a dan b",
+                "Angka 0 dan 1",
+                "Angka 0 sampai 9",
+                "Simbol matematika saja"
               ],
               k: encodeKey(2),
-              formula: "Identifikasi Simbol Terminator",
-              steps: "<em>Terminator Symbol</em> berbentuk <strong>oval</strong> (persegi panjang dengan kedua ujung melengkung) dan digunakan untuk menandai titik permulaan (<em>Start</em>) atau akhir (<em>Stop</em>) dari suatu program/kegiatan."
+              formula: "Sistem Bilangan Biner",
+              steps: "Bahasa mesin pada tingkat terendah menggunakan sistem bilangan biner yang hanya terdiri dari dua digit, yaitu <strong>0</strong> dan <strong>1</strong>."
             },
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-39",
-              imgAlt: "Simbol Belah Ketupat (Decision Symbol)",
-              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>belah ketupat</strong> di atas. Simbol yang berfungsi untuk menunjukkan pemilihan proses berdasarkan kondisi tertentu (menghasilkan dua kemungkinan jawaban, yaitu <em>Ya</em> dan <em>Tidak</em>) ini disebut ....",
+              topic: "Bahasa Tingkat Rendah",
+              q: "Salah satu karakteristik bahasa tingkat rendah menurut materi adalah...",
               options: [
-                "<em>Terminator Symbol</em>",
-                "<em>Decision Symbol</em>",
-                "<em>Flow Direction Symbol</em>",
-                "<em>Manual Operation Symbol</em>",
-                "<em>Preparation Symbol</em>"
+                "Lebih mudah dipahami manusia daripada bahasa sehari-hari",
+                "Eksekusi program sangat cepat",
+                "Tidak berorientasi pada mesin",
+                "Selalu ditulis dalam kalimat panjang",
+                "Tidak dapat digunakan computer"
               ],
               k: encodeKey(1),
-              formula: "Identifikasi Simbol Decision",
-              steps: "<em>Decision Symbol</em> berbentuk <strong>belah ketupat</strong> dan berfungsi untuk menunjukkan pemilihan proses berdasarkan kondisi tertentu yang menghasilkan dua kemungkinan cabang jawaban, yaitu <em>Ya</em> dan <em>Tidak</em>."
+              formula: "Karakteristik Low-Level Language",
+              steps: "Karena perintahnya langsung dikenali oleh prosesor tanpa perlu banyak lapisan penerjemahan, eksekusi program bahasa tingkat rendah berlangsung sangat cepat."
             },
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-40",
-              imgAlt: "Simbol Persegi Panjang (Processing Symbol)",
-              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>persegi panjang</strong> biasa di atas. Simbol tersebut termasuk ke dalam kelompok <em>processing symbols</em> dan memiliki fungsi untuk ....",
+              topic: "Bahasa Tingkat Tinggi",
+              q: "Bahasa tingkat tinggi (high-level language) berorientasi kepada...",
               options: [
-                "Menyatakan proses pengolahan atau perhitungan yang dilakukan oleh komputer",
-                "Memasukkan data angka dari pengguna ke dalam sistem",
-                "Menghubungkan alur diagram yang terputus pada halaman kertas berbeda",
-                "Menampilkan hasil cetakan laporan ke atas dokumen kertas",
-                "Menandai awal dan akhir dari sebuah diagram alir"
+                "Bahasa manusia",
+                "Kode biner saja",
+                "Rangkaian listrik",
+                "Perangkat masukan",
+                "Simbol alur"
               ],
               k: encodeKey(0),
-              formula: "Identifikasi Simbol Process",
-              steps: "<em>Processing Symbol</em> berbentuk <strong>persegi panjang</strong> biasa dan digunakan untuk menunjukkan proses pengolahan data atau perhitungan aritmatika yang dilakukan oleh komputer."
+              formula: "Orientasi High-Level Language",
+              steps: "<i>High-level language</i> (seperti C++, Python, Java) menggunakan kosakata bahasa Inggris sehari-hari sehingga berorientasi kepada kemudahan pemahaman manusia."
             },
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-41",
-              imgAlt: "Simbol Jajar Genjang (Input-Output Symbol)",
-              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>jajar genjang</strong> di atas. Simbol tersebut digunakan dalam diagram alir untuk menyatakan ....",
+              topic: "Bahasa Tingkat Tinggi",
+              q: "Bahasa tingkat tinggi lebih mudah dipahami manusia karena...",
               options: [
-                "Penyambungan proses dalam halaman kerja yang sama",
-                "Proses pemasukan data (<em>input</em>) atau penampilan hasil (<em>output</em>) tanpa bergantung pada jenis peralatannya",
-                "Pemilihan kondisi percabangan Ya dan Tidak",
-                "Pengolahan data yang dilakukan secara manual oleh manusia",
-                "Pemberian nilai awal (inisialisasi) di dalam tempat penyimpanan"
+                "Menggunakan kode 0 dan 1 saja",
+                "Menggunakan bahasa yang dekat dengan bahasa manusia",
+                "Tidak memiliki aturan penulisan",
+                "Tidak memerlukan instruksi",
+                "Hanya berisi gambar"
               ],
               k: encodeKey(1),
-              formula: "Identifikasi Simbol Input-Output",
-              steps: "<em>Input-Output Symbol</em> berbentuk <strong>jajar genjang</strong> dan digunakan untuk menyatakan proses masukan (<em>input</em>) maupun keluaran (<em>output</em>) secara umum tanpa bergantung pada jenis peralatannya."
+              formula: "Keunggulan High-Level Language",
+              steps: "Sintaks pada bahasa tingkat tinggi memakai kata kunci yang dekat dengan bahasa manusia (seperti <i>if, else, while, print</i>), sehingga jauh lebih mudah dibaca dan dipelajari programmer."
             },
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-42",
-              imgAlt: "Simbol Lingkaran (On-Page Connector Symbol)",
-              q: "Perhatikan gambar simbol penghubung (<em>Connector Symbol</em>) berbentuk <strong>lingkaran</strong> di atas. Fungsi dari simbol penghubung berbentuk lingkaran tersebut adalah untuk ....",
+              topic: "Klasifikasi Bahasa Pemrograman",
+              visualKey: "langLevel",
+              q: "Perhatikan gambar berikut!<br>Pada gambar berikut merupakan bentuk dari...",
               options: [
-                "Keluar-masuk atau penyambungan proses pada lembar atau halaman kerja yang berbeda",
-                "Keluar-masuk atau penyambungan proses di dalam lembar atau halaman kerja yang sama",
-                "Penyimpanan data cadangan ke dalam pita magnetik (<em>magnetic tape</em>)",
-                "Pengolahan data yang dikerjakan secara manual tanpa bantuan komputer",
-                "Pemasukan data secara langsung melalui tombol keyboard"
+                "Jenis Bahasa pemograman",
+                "Data-data pada pemograman",
+                "Contoh pemograman",
+                "Klasifikasi Bahasa Pemograman",
+                "Pemrosesan Data"
+              ],
+              k: encodeKey(3),
+              formula: "Klasifikasi Berdasarkan Tingkat Kedekatan",
+              steps: "Bagan yang membagi <i>Low-Level Language</i> (orientasi mesin) dan <i>High-Level Language</i> (orientasi manusia) merupakan bentuk <strong>Klasifikasi Bahasa Pemograman</strong>."
+            },
+            {
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Bahasa pemograman yang berorientasi kepada mesin. Menggunakan kode biner (yang hanya mengenal kode 0 dan 1) atau suatu kode sederhana untuk menggantikan kode-kode tertentu dalam sistem biner adalah bahasa...",
+              options: [
+                "Hight Level Language",
+                "Low Level Language",
+                "Flowchart",
+                "Pemograman",
+                "Pseducode"
               ],
               k: encodeKey(1),
-              formula: "Identifikasi Connector (On-Page Reference)",
-              steps: "Simbol penghubung berbentuk <strong>lingkaran</strong> (<em>On-Page Reference</em>) berfungsi untuk keluar-masuk atau menyambungkan alur proses yang masih berada di dalam satu lembar atau halaman kerja yang sama."
+              formula: "Low-Level Language (Bahasa Mesin & Assembly)",
+              steps: "Bahasa yang berorientasi pada mesin menggunakan biner (0 dan 1) maupun kode mnemonik sederhana disebut <strong>Low Level Language</strong>."
             },
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-43",
-              imgAlt: "Simbol Segilima (Off-Page Connector Symbol)",
-              q: "Perhatikan gambar simbol <em>Connector</em> berbentuk <strong>segilima yang meruncing ke bawah</strong> di atas. Simbol tersebut digunakan apabila alur <em>flowchart</em> ....",
+              topic: "Klasifikasi Bahasa Pemrograman",
+              q: "Bahasa pemograman yang berorientasi kepada bahasa manusia, yaitu menggunakan bahasa yang mudah dipahami oleh manusia tersebut adalah bahasa...",
               options: [
-                "Terputus dan harus disambungkan pada lembar atau halaman kerja yang berbeda",
-                "Masih berada pada satu kolom yang sama di halaman pertama",
-                "Membutuhkan masukan data dari kartu berlubang (<em>punch card</em>)",
-                "Mengalami kesalahan logika pada rumus aritmatika",
-                "Akan dicetak langsung ke layar monitor (<em>display</em>)"
+                "Hight Level Language",
+                "Low Level Language",
+                "Flowchart",
+                "Pemograman",
+                "Pseducode"
               ],
               k: encodeKey(0),
-              formula: "Identifikasi Connector (Off-Page Reference)",
-              steps: "Simbol penghubung berbentuk <strong>segilima meruncing ke bawah</strong> (<em>Off-Page Reference</em>) digunakan untuk keluar-masuk atau menyambungkan alur proses apabila diagram harus dilanjutkan pada lembar atau halaman kerja yang berbeda."
-            },
+              formula: "High-Level Language",
+              steps: "Bahasa pemrograman yang strukturnya mendekati bahasa manusia agar mudah dipahami programmer disebut <strong>High Level Language</strong> (tertulis <i>Hight Level Language</i> pada opsi soal)."
+            }
+          ]
+        },
+
+        // KELOMPOK 3: Cara Penulisan & Algoritma Kalimat (No. 12 - 21 & 40)
+        {
+          groupId: "penulisan-algoritma",
+          shuffleWithin: true,
+          items: [
             {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-44",
-              imgAlt: "Simbol Trapesium Terbalik (Manual Operation)",
-              q: "Perhatikan gambar simbol berbentuk <strong>trapesium terbalik</strong> (<em>Manual Operation</em>) di atas. Simbol ini berbeda dengan persegi panjang biasa karena digunakan untuk menunjukkan ....",
+              topic: "Notasi Penulisan Algoritma",
+              q: "Berapakah cara penulisan algoritma...",
               options: [
-                "Pengolahan data otomatis yang sepenuhnya dikerjakan oleh prosesor komputer",
-                "Pengolahan atau pekerjaan yang dilakukan secara manual (tidak dilakukan oleh komputer)",
-                "Penyediaan tempat penyimpanan untuk memberikan nilai awal pada variabel",
-                "Pelaksanaan suatu bagian sub-program atau prosedur yang sudah dibuat sebelumnya",
-                "Peralatan keluaran yang digunakan untuk menampilkan gambar seperti layar dan plotter"
-              ],
-              k: encodeKey(1),
-              formula: "Identifikasi Simbol Manual Operation",
-              steps: "<em>Manual Operation Symbol</em> berbentuk <strong>trapesium terbalik</strong> dan berfungsi untuk menunjukkan proses pengolahan atau pekerjaan yang dilakukan secara manual (tidak dikerjakan oleh komputer)."
-            },
-            {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-45",
-              imgAlt: "Simbol Segienam (Preparation Symbol)",
-              q: "Perhatikan gambar simbol berbentuk <strong>segienam</strong> (<em>Preparation</em>) di atas. Fungsi utama simbol ini pada diagram alir adalah untuk ....",
-              options: [
-                "Mempersiapkan penyimpanan yang akan digunakan sebagai tempat pengolahan atau memberikan nilai awal",
-                "Menyatakan bahwa masukan data berasal dari kartu berlubang (<em>punch card</em>)",
-                "Menghubungkan dua simbol yang letaknya bersebelahan dalam satu baris",
-                "Menunjukkan pilihan kondisi benar atau salah dalam percabangan",
-                "Mencetak hasil akhir perhitungan ke dalam bentuk dokumen kertas fisik"
-              ],
-              k: encodeKey(0),
-              formula: "Identifikasi Simbol Preparation",
-              steps: "<em>Preparation Symbol</em> berbentuk <strong>segienam</strong> dan berfungsi untuk mempersiapkan penyimpanan yang akan digunakan sebagai tempat pengolahan (atau menyediakan tempat penyimpanan untuk memberikan nilai awal/inisialisasi)."
-            },
-            {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-46",
-              imgAlt: "Simbol Predefined Process",
-              q: "Perhatikan gambar simbol <em>flowchart</em> berbentuk <strong>persegi panjang dengan dua garis vertikal tambahan di sisi kiri dan kanan bagian dalamnya</strong> (<em>Predefined Process</em>) di atas. Fungsi dari simbol tersebut adalah ....",
-              options: [
-                "Menunjukkan pelaksanaan suatu bagian sub-program atau prosedur tertentu",
-                "Memasukkan data angka secara manual menggunakan keyboard daring (<em>on-line</em>)",
-                "Menyatakan tempat penyimpanan data pada disk atau penyimpanan daring",
-                "Menampilkan hasil proses ke layar monitor atau mesin pencetak (<em>plotter</em>)",
-                "Menandai akhir dari seluruh rangkaian program yang dijalankan"
-              ],
-              k: encodeKey(0),
-              formula: "Identifikasi Simbol Predefined Process",
-              steps: "Persegi panjang dengan dua garis vertikal tambahan di sisi dalam kiri dan kanan adalah <em>Predefined Process</em>, yang berfungsi untuk menunjukkan pelaksanaan suatu bagian sub-program atau prosedur."
-            },
-            {
-              topic: "Flowchart (Bentuk Simbol)",
-              imgBase: "soal-tik-47",
-              imgAlt: "Simbol Dokumen (Document Symbol)",
-              q: "Perhatikan gambar simbol berbentuk <strong>persegi panjang dengan bagian sisi bawah yang melengkung bergelombang</strong> (<em>Simbol Dokumen</em>) di atas. Simbol ini digunakan untuk menyatakan bahwa ....",
-              options: [
-                "Program dimulai dari langkah tersebut",
-                "Input berasal dari dokumen berbentuk kertas atau output dicetak ke media kertas",
-                "Data sedang dihitung secara otomatis di dalam memori komputer",
-                "Alur diagram berpindah ke halaman kertas berikutnya",
-                "Pengguna harus memilih jawaban Ya atau Tidak"
-              ],
-              k: encodeKey(1),
-              formula: "Identifikasi Simbol Document",
-              steps: "Simbol <em>Document</em> (persegi panjang dengan bagian bawah bergelombang) menyatakan bahwa data masukan (<em>input</em>) berasal dari dokumen berbentuk kertas atau hasil keluaran (<em>output</em>) dicetak ke media kertas."
-            },
-            {
-              topic: "Flowchart (Analisis Alur)",
-              q: "Perhatikan contoh urutan <em>flowchart</em> menghitung luas persegi panjang berikut ini:<div class='code-snippet'>[Mulai] &rarr; [Input lebar] &rarr; [Input panjang] &rarr; [Luas = p * l] &rarr; [Tampilkan Luas] &rarr; [Selesai]</div>Pada rangkaian <em>flowchart</em> tersebut, langkah yang harus digambarkan menggunakan simbol <strong>jajar genjang</strong> (<em>Input-Output</em>) berjumlah ....",
-              options: [
-                "1 langkah (hanya <code>Tampilkan Luas</code>)",
-                "2 langkah (<code>Mulai</code> dan <code>Selesai</code>)",
-                "3 langkah (<code>Input lebar</code>, <code>Input panjang</code>, dan <code>Tampilkan Luas</code>)",
-                "4 langkah (<code>Input lebar</code>, <code>Input panjang</code>, <code>Luas = p * l</code>, dan <code>Tampilkan Luas</code>)",
-                "6 langkah (seluruh bagian dari <code>Mulai</code> sampai <code>Selesai</code>)"
+                "Satu cara",
+                "Dua cara",
+                "Tiga cara",
+                "Empat cara",
+                "Lima cara"
               ],
               k: encodeKey(2),
-              formula: "Identifikasi Simbol Input-Output pada Flowchart",
-              steps: "Berdasarkan contoh <em>flowchart</em> luas persegi panjang, simbol <strong>jajar genjang</strong> (<em>Input-Output</em>) digunakan sebanyak <strong>3 kali</strong>, yaitu pada bagian <code>Input lebar</code>, <code>Input panjang</code>, dan <code>Tampilkan Luas</code>. (Sedangkan <code>Mulai</code> dan <code>Selesai</code> memakai oval, dan <code>Luas = p * l</code> memakai persegi panjang)."
+              formula: "3 Notasi Dasar Penulisan Algoritma",
+              steps: "Secara umum terdapat <strong>tiga cara</strong> penulisan algoritma: kalimat deskriptif (natural), <i>flowchart</i> (diagram alir), dan <i>pseudocode</i> / kode pemrograman."
             },
             {
-              topic: "Flowchart (Analisis Alur)",
-              q: "Merujuk pada rangkaian <em>flowchart</em> menghitung luas persegi panjang (<code>[Mulai] &rarr; [Input lebar] &rarr; [Input panjang] &rarr; [Luas = p * l] &rarr; [Tampilkan Luas] &rarr; [Selesai]</code>), langkah proses perhitungan <code>[Luas = p * l]</code> harus digambarkan menggunakan simbol berbentuk ....",
+              topic: "Notasi Penulisan Algoritma",
+              q: "Berikut ini yang termasuk cara penulisan algoritma adalah...",
               options: [
-                "Oval (<em>Terminator</em>)",
-                "Jajar genjang (<em>Input-Output</em>)",
-                "Persegi panjang (<em>Process</em>)",
-                "Belah ketupat (<em>Decision</em>)",
-                "Lingkaran (<em>Connector</em>)"
+                "Algoritma kalimat, flowchart, dan bahasa pemrograman/pseudocode",
+                "Diagram jaringan, tabel, dan presentasi",
+                "Teks, gambar, dan audio",
+                "Input, proses, dan output",
+                "Perangkat keras, perangkat lunak, dan pengguna"
               ],
-              k: encodeKey(2),
-              formula: "Penentuan Simbol Proses Perhitungan",
-              steps: "Langkah <code>Luas = p * l</code> merupakan proses perhitungan matematika yang dikerjakan oleh komputer, sehingga digambarkan menggunakan simbol <strong>persegi panjang</strong> (<em>Process</em>)."
+              k: encodeKey(0),
+              formula: "Tiga Bentuk Penyajian Algoritma",
+              steps: "Ketiga cara penulisan algoritma tersebut adalah <strong>algoritma kalimat</strong> (deskriptif), <strong>flowchart</strong> (bagan alir), dan <strong>bahasa pemrograman/pseudocode</strong>."
             },
             {
-              topic: "Flowchart (Analisis Alur)",
-              q: "Perhatikan alur <em>flowchart</em> penentuan ketuntasan belajar berikut ini:<div class='code-snippet'>[Mulai] &rarr; [Input Nilai] &rarr; &lt;Apakah Nilai &ge; 80?&gt;\n  &bull; Jika Ya    &rarr; [Tampilkan \"Tuntas\"]   &rarr; [Selesai]\n  &bull; Jika Tidak &rarr; [Tampilkan \"Remedial\"] &rarr; [Selesai]</div>Apabila seorang siswa memasukkan nilai <strong>75</strong>, urutan bentuk simbol yang dilewati dari awal hingga akhir adalah ....",
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Algoritma kalimat ditulis menggunakan...",
               options: [
-                "Oval &rarr; Jajar genjang &rarr; Belah ketupat &rarr; Jajar genjang (<code>Tampilkan \"Tuntas\"</code>) &rarr; Oval",
-                "Oval &rarr; Jajar genjang &rarr; Belah ketupat &rarr; Jajar genjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval",
-                "Oval &rarr; Persegi panjang &rarr; Belah ketupat &rarr; Persegi panjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval",
-                "Jajar genjang &rarr; Oval &rarr; Belah ketupat &rarr; Jajar genjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval",
-                "Oval &rarr; Jajar genjang &rarr; Lingkaran &rarr; Jajar genjang (<code>Tampilkan \"Remedial\"</code>) &rarr; Oval"
+                "Kode biner",
+                "Bahasa natural atau bahasa sehari-hari",
+                "Simbol matematika saja",
+                "Bahasa mesin",
+                "Rangkaian program"
               ],
               k: encodeKey(1),
-              formula: "Penelusuran Alur Percabangan Flowchart",
-              steps: "Alurnya berjalan sebagai berikut: dimulai dari <code>Mulai</code> (<strong>Oval</strong>) &rarr; <code>Input Nilai</code> 75 (<strong>Jajar genjang</strong>) &rarr; pengecekan kondisi <code>Apakah Nilai &ge; 80?</code> (<strong>Belah ketupat</strong>). Karena 75 tidak memenuhi syarat &ge; 80 (bernilai <strong>Tidak</strong>), alur bercabang ke <code>Tampilkan \"Remedial\"</code> (<strong>Jajar genjang</strong>) &rarr; diakhiri pada <code>Selesai</code> (<strong>Oval</strong>)."
+              formula: "Notasi Deskriptif / Bahasa Natural",
+              steps: "Algoritma kalimat disusun menggunakan uraian kalimat dalam bahasa natural (bahasa sehari-hari yang dipahami manusia)."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Salah satu contoh bahasa natural yang dapat digunakan dalam algoritma kalimat adalah...",
+              options: [
+                "Bahasa Indonesia",
+                "Bahasa mesin",
+                "Bahasa robot",
+                "Pemograman",
+                "Bahasa C++"
+              ],
+              k: encodeKey(0),
+              formula: "Contoh Bahasa Natural",
+              steps: "Bahasa natural adalah bahasa komunikasi alami manusia seperti <strong>Bahasa Indonesia</strong> atau Bahasa Inggris."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Tujuan algoritma kalimat sebelum program dieksekusi adalah...",
+              options: [
+                "Menghapus seluruh instruksi",
+                "Memberikan gambaran jalannya program",
+                "Mengganti perangkat keras",
+                "Mempercepat koneksi internet",
+                "Mengubah monitor menjadi cpu"
+              ],
+              k: encodeKey(1),
+              formula: "Fungsi Algoritma Kalimat",
+              steps: "Sebelum menulis kode program yang rumit, algoritma kalimat berfungsi untuk memberikan gambaran alur kerja dan jalannya program secara menyeluruh."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Ciri algoritma kalimat adalah menggunakan kalimat yang dapat...",
+              options: [
+                "Sulit dipahami",
+                "Menggunakan pemograman",
+                "Menggunakan bahasa mesin",
+                "Kode biner",
+                "Mudah dipahami"
+              ],
+              k: encodeKey(4),
+              formula: "Karakteristik Algoritma Kalimat",
+              steps: "Ciri utama algoritma kalimat deskriptif adalah penyampaian instruksi memakai kalimat sederhana yang <strong>mudah dipahami</strong> oleh pembaca."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Langkah-langkah dalam algoritma kalimat sebaiknya ditulis...",
+              options: [
+                "Secara acak",
+                "Berulang tanpa tujuan program",
+                "Urut dari awal hingga akhir proses",
+                "Hanya pada bagian akhir proses",
+                "Tanpa memperhatikan hubungan antar proses"
+              ],
+              k: encodeKey(2),
+              formula: "Sistematika Penulisan Langkah",
+              steps: "Agar solusi dapat dijalankan dengan benar, langkah algoritma kalimat wajib ditulis secara terurut (sekuensial) dari awal hingga akhir proses."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Instruksi algoritma kalimat yang baik harus jelas dan tidak...",
+              options: [
+                "Sistematis",
+                "Berwarna",
+                "Berurutan",
+                "Logis",
+                "Ambigu atau Rancu"
+              ],
+              k: encodeKey(4),
+              formula: "Syarat Kejelasan Instruksi",
+              steps: "Setiap kalimat instruksi dalam algoritma harus bermakna tunggal (<i>definite</i>) dan tidak menimbulkan penafsiran ganda (<strong>ambigu atau rancu</strong>)."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Kata kerja yang dapat digunakan sebagai kata kunci aksi dalam algoritma kalimat adalah...",
+              options: [
+                "Indah",
+                "Kemarin",
+                "Lusa",
+                "Masukkan / input.",
+                "Mungkin"
+              ],
+              k: encodeKey(3),
+              formula: "Kata Kerja Imperatif / Aksi",
+              steps: "Dalam algoritma kalimat digunakan kata kerja tindakan (imperatif) seperti baca, hitung, tampilkan, dan <strong>Masukkan / input</strong>."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Algoritma kalimat dapat dikembangkan ke bentuk lain, seperti...",
+              options: [
+                "Pseudocode, flowchart, atau program computer",
+                "Perangkat keras dan kabel",
+                "Foto dan video",
+                "Jaringan listrik",
+                "Tabel periodic"
+              ],
+              k: encodeKey(0),
+              formula: "Transformasi Rancangan Algoritma",
+              steps: "Setelah rancangan awal dalam bentuk algoritma kalimat selesai, langkah selanjutnya dapat diterjemahkan ke dalam <strong>pseudocode, flowchart, atau program komputer</strong>."
+            },
+            {
+              topic: "Algoritma Kalimat (Deskriptif)",
+              q: "Dalam bahasa natural / Algoritma kalimat (Bahasa Indonesia, Bahasa Inggris, dan bahasa manusia lainnya) tapi sering membingungkan (ambiguous), merupakan pengertian dari...",
+              options: [
+                "Flowchart",
+                "Pseducode",
+                "Algoritma kalimat",
+                "Algoritma pemograman",
+                "Bahasa tingkat tinggi"
+              ],
+              k: encodeKey(2),
+              formula: "Kelemahan Utama Algoritma Kalimat",
+              steps: "Penggunaan bahasa natural (Indonesia/Inggris) yang mudah dibaca tetapi berisiko menimbulkan ketaksaan makna (<i>ambiguous</i>) merupakan ciri dan kelemahan dari <strong>Algoritma kalimat</strong>."
+            }
+          ]
+        },
+
+        // KELOMPOK 4: Sejarah Bahasa C & C++ serta IDE (No. 29 - 32, 34, 35, 39)
+        {
+          groupId: "sejarah-cpp",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Sejarah Bahasa Pemrograman",
+              q: "Bahasa pemograman tertua adalah bahasa...",
+              options: [
+                "HTML",
+                "PHYTON",
+                "Bahasa Program",
+                "Bahasa C++",
+                "Bahasa C"
+              ],
+              k: encodeKey(4),
+              formula: "Perbandingan Usia Bahasa pada Opsi",
+              steps: "Di antara pilihan yang tersedia (HTML, Python, C++, dan C), bahasa tertua yang menjadi fondasi berbagai bahasa modern adalah <strong>Bahasa C</strong> (dikembangkan Dennis Ritchie tahun 1972)."
+            },
+            {
+              topic: "Sejarah Bahasa C++",
+              q: "C++ dikembangkan oleh...",
+              options: [
+                "Bill Gates",
+                "Bjarne Stroustrup.",
+                "Steve Jobs",
+                "Tim Berners-Lee",
+                "Linus Torvalds"
+              ],
+              k: encodeKey(1),
+              formula: "Pencipta Bahasa C++",
+              steps: "Bahasa pemrograman C++ diciptakan dan dikembangkan oleh ilmuwan komputer asal Denmark bernama <strong>Bjarne Stroustrup</strong>."
+            },
+            {
+              topic: "Sejarah Bahasa C++",
+              q: "C++ dikembangkan pada awal...",
+              options: [
+                "1970-an",
+                "1980-an.",
+                "1990-an",
+                "2000-an",
+                "2010-an"
+              ],
+              k: encodeKey(1),
+              formula: "Tahun Pengembangan C++",
+              steps: "Bjarne Stroustrup mulai mengembangkan C++ (awalnya bernama <i>C with Classes</i> pada 1979 dan dinamai C++ pada 1983) pada awal tahun <strong>1980-an</strong>."
+            },
+            {
+              topic: "Sejarah Bahasa C++",
+              q: "C++ dikembangkan di...",
+              options: [
+                "Bell Labs.",
+                "NASA",
+                "Microsoft Research",
+                "Silicon Graphics",
+                "Stanford University"
+              ],
+              k: encodeKey(0),
+              formula: "Tempat Pengembangan C++",
+              steps: "C++ dikembangkan oleh Bjarne Stroustrup saat bekerja di laboratorium riset <strong>Bell Labs</strong> (AT&amp;T Bell Laboratories)."
+            },
+            {
+              topic: "Pemrograman & Implementasi",
+              q: "Urutan instruksi untuk menyelesaikan masalah yang telah disusun secara logis dan sistematis dengan menggunakan bahasa pemograman disebut...",
+              options: [
+                "Algoritma",
+                "Pemograman",
+                "Flowchart",
+                "Array",
+                "Pseudocode"
+              ],
+              k: encodeKey(1),
+              formula: "Kunci Soal Evaluasi",
+              steps: "Karena instruksi tersebut sudah disusun menggunakan bahasa pemrograman, istilah yang tepat pada opsi jawaban ini adalah <strong>Pemograman</strong> (Program)."
+            },
+            {
+              topic: "Pemrograman & Implementasi",
+              q: "Perwujudan atau implementasi algoritma yang ditulis dalam bahasa pemrograman tertentu disebut dengan...",
+              options: [
+                "Algoritma",
+                "Pemograman",
+                "Flowchart",
+                "Array",
+                "Pseudocode"
+              ],
+              k: encodeKey(1),
+              formula: "Implementasi Kode Program",
+              steps: "Algoritma yang telah dituangkan ke dalam sintaks bahasa pemrograman tertentu disebut <strong>Pemograman</strong> (Program komputer)."
+            },
+            {
+              topic: "Aplikasi Compiler / IDE C++",
+              q: "Penulisan Bahasa pemograman C++ akan dikerjakan pada aplikasi...",
+              options: [
+                "HTML",
+                "ARRAY",
+                "Program C",
+                "PHYTON",
+                "DEV C++."
+              ],
+              k: encodeKey(4),
+              formula: "IDE Pemrograman C++",
+              steps: "Salah satu aplikasi IDE (<i>Integrated Development Environment</i>) yang umum digunakan di sekolah untuk menulis dan mengompilasi kode C++ adalah <strong>DEV C++</strong>."
+            }
+          ]
+        },
+
+        // KELOMPOK 5: Flowchart & Kelompok Simbol (No. 22 - 28, 38, 41 - 45)
+        {
+          groupId: "konsep-flowchart",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Konsep Flowchart",
+              q: "Flowchart dikenal juga dengan istilah...",
+              options: [
+                "Diagram alir",
+                "Diagram batang",
+                "Diagram lingkaran",
+                "Peta konsep",
+                "Tabel data"
+              ],
+              k: encodeKey(0),
+              formula: "Padanan Istilah Flowchart",
+              steps: "Dalam bahasa Indonesia, <i>flowchart</i> diterjemahkan dan dikenal dengan istilah <strong>Diagram alir</strong>."
+            },
+            {
+              topic: "Konsep Flowchart",
+              q: "Flowchart merupakan gambar atau bagan yang memperlihatkan...",
+              options: [
+                "Warna dan ukuran computer",
+                "Urutan dan hubungan antarproses beserta instruksinya",
+                "Daftar perangkat lunak",
+                "Jenis-jenis jaringan internet",
+                "Hasil pengukuran suhu"
+              ],
+              k: encodeKey(1),
+              formula: "Definisi Flowchart",
+              steps: "Flowchart adalah bagan visual yang menggambarkan urutan langkah dan hubungan antarproses beserta instruksinya dalam suatu program."
+            },
+            {
+              topic: "Konsep Flowchart",
+              q: "Dalam flowchart, gambaran proses dinyatakan menggunakan...",
+              options: [
+                "Paragraf panjang saja",
+                "Symbol",
+                "Foto",
+                "Rekaman suara",
+                "Angka acak"
+              ],
+              k: encodeKey(1),
+              formula: "Elemen Penyusun Flowchart",
+              steps: "Setiap tahapan proses dalam flowchart direpresentasikan menggunakan bentuk geometris standar yang disebut <strong>Symbol</strong> (simbol)."
+            },
+            {
+              topic: "Konsep Flowchart",
+              q: "Setiap simbol pada flowchart menggambarkan...",
+              options: [
+                "Merek komputer",
+                "Nama pengguna",
+                "Ukuran layar",
+                "Kecepatan internet",
+                "Proses tertentu"
+              ],
+              k: encodeKey(4),
+              formula: "Makna Simbol Flowchart",
+              steps: "Masing-masing bentuk simbol pada flowchart memiliki arti khusus yang menggambarkan satu <strong>proses tertentu</strong> (misalnya mulai/selesai, input/output, perhitungan, atau percabangan)."
+            },
+            {
+              topic: "Kelompok Simbol Flowchart",
+              q: "Flow Direction Symbols dalam flowchart merupakan...",
+              options: [
+                "Simbol proses",
+                "Simbol penghubung alur",
+                "Simbol input-output",
+                "Simbol penyimpanan permanen",
+                "Simbol bahasa manusia"
+              ],
+              k: encodeKey(1),
+              formula: "Kelompok Flow Direction Symbols",
+              steps: "<i>Flow Direction Symbols</i> (simbol arus) adalah kelompok simbol yang berfungsi sebagai <strong>simbol penghubung alur</strong> dari satu simbol ke simbol berikutnya."
+            },
+            {
+              topic: "Kelompok Simbol Flowchart",
+              q: "Processing Symbols merupakan kelompok simbol flowchart untuk...",
+              options: [
+                "Penghubung alur",
+                "Input-output",
+                "Menampilkan gambar",
+                "Menyimpan dokumen",
+                "Symbol pemrosesan"
+              ],
+              k: encodeKey(4),
+              formula: "Kelompok Processing Symbols",
+              steps: "<i>Processing Symbols</i> mencakup berbagai simbol yang menunjukkan jenis operasi pengolahan data atau <strong>simbol pemrosesan</strong> dalam komputer."
+            },
+            {
+              topic: "Kelompok Simbol Flowchart",
+              q: "Input-output Symbols merupakan kelompok simbol flowchart yang berkaitan dengan...",
+              options: [
+                "Penghubung alur saja",
+                "Pengulangan saja",
+                "Penulisan komentar",
+                "Pengembangan bahasa c++",
+                "Masukan dan keluaran data"
+              ],
+              k: encodeKey(4),
+              formula: "Kelompok Input-Output Symbols",
+              steps: "<i>Input-output Symbols</i> adalah kelompok simbol yang menyatakan proses <strong>masukan dan keluaran data</strong> tanpa bergantung pada jenis peralatannya."
+            },
+            {
+              topic: "Fungsi Flowchart",
+              q: "Suatu tahapan atau bagan alir yang berfungsi untuk menggambarkan penyelesaian masalah secara sederhana dan jelas adalah...",
+              options: [
+                "Pengulangan",
+                "Proses",
+                "Flowchart",
+                "Dimensi",
+                "Variable"
+              ],
+              k: encodeKey(2),
+              formula: "Fungsi Utama Flowchart",
+              steps: "Bagan alir yang menyajikan alur penyelesaian masalah secara visual, sederhana, terurai, dan jelas adalah <strong>Flowchart</strong>."
+            },
+            {
+              topic: "Kelompok Simbol Flowchart",
+              q: "Flow direction symbol adalah...",
+              options: [
+                "Symbol proses",
+                "Symbol program",
+                "Symbol penghubung alur",
+                "Symbol input",
+                "Symbol output"
+              ],
+              k: encodeKey(2),
+              formula: "Definisi Flow Direction Symbol",
+              steps: "<i>Flow direction symbol</i> (seperti garis panah/<i>flow line</i>) berfungsi sebagai <strong>symbol penghubung alur</strong> antarproses dalam diagram alir."
+            },
+            {
+              topic: "Bentuk Simbol Flowchart",
+              q: "Symbol flowchart Decision digambarkan dalam bentuk...",
+              options: [
+                "Oval",
+                "Persegi",
+                "Belah ketupat",
+                "Segitiga",
+                "Lingkaran"
+              ],
+              k: encodeKey(2),
+              formula: "Decision = Belah Ketupat (Diamond)",
+              steps: "Simbol pengambilan keputusan atau percabangan kondisi (<i>Decision</i>) selalu digambarkan berbentuk <strong>Belah ketupat</strong>."
+            },
+            {
+              topic: "Bentuk Simbol Flowchart",
+              q: "Symbol flowchart Terminator digambarkan dalam bentuk...",
+              options: [
+                "Oval",
+                "Persegi",
+                "Belah ketupat",
+                "Segitiga",
+                "Lingkaran"
+              ],
+              k: encodeKey(0),
+              formula: "Terminator = Oval / Kapsul",
+              steps: "Simbol titik awal (<i>Start</i>) dan titik akhir (<i>End</i>) program yang disebut <i>Terminator</i> digambarkan dalam bentuk <strong>Oval</strong>."
+            },
+            {
+              topic: "Bentuk Simbol Flowchart",
+              q: "Symbol flowchart Flow digambarkan dalam bentuk...",
+              options: [
+                "Oval",
+                "Persegi",
+                "Lingkaran",
+                "Segitiga",
+                "Tanda panah"
+              ],
+              k: encodeKey(4),
+              formula: "Flow Line = Tanda Panah",
+              steps: "Simbol penunjuk arah aliran proses (<i>Flow</i> / <i>Flow line</i>) digambarkan dalam bentuk garis berujung <strong>Tanda panah</strong>."
+            },
+            {
+              topic: "Bentuk Simbol Flowchart",
+              q: "Symbol flowchart process digambarkan dalam bentuk...",
+              options: [
+                "Tanda panah",
+                "Segitiga",
+                "Oval",
+                "Jajar genjang",
+                "Persegi"
+              ],
+              k: encodeKey(4),
+              formula: "Process = Persegi / Persegi Panjang",
+              steps: "Simbol pengolahan atau perhitungan komputer (<i>Process</i>) digambarkan berbentuk bangun segi empat (<strong>Persegi</strong> / persegi panjang)."
+            }
+          ]
+        },
+
+        // KELOMPOK 6: Identifikasi Gambar Simbol Flowchart (No. 46 - 50)
+        {
+          groupId: "gambar-simbol-flowchart",
+          shuffleWithin: true,
+          items: [
+            {
+              topic: "Identifikasi Simbol Flowchart",
+              visualKey: "symTerminator",
+              q: "Perhatikan symbol berikut!<br>Simbol tersebut merupakan symbol...",
+              options: [
+                "Flow",
+                "Terminator",
+                "Decisiom",
+                "Process",
+                "Input/Output"
+              ],
+              k: encodeKey(1),
+              formula: "Simbol Oval / Kapsul = Terminator",
+              steps: "Gambar berbentuk oval/kapsul memanjang adalah simbol <strong>Terminator</strong> yang menandai awal (<i>Start</i>) atau akhir (<i>End</i>) suatu flowchart."
+            },
+            {
+              topic: "Identifikasi Simbol Flowchart",
+              visualKey: "symDecision",
+              q: "Perhatikan symbol berikut!<br>Simbol tersebut merupakan symbol...",
+              options: [
+                "Flow",
+                "Terminator",
+                "Decisiom",
+                "Process",
+                "Input/Output"
+              ],
+              k: encodeKey(2),
+              formula: "Simbol Belah Ketupat = Decision",
+              steps: "Gambar berbentuk belah ketupat adalah simbol <strong>Decision</strong> (tertulis <i>Decisiom</i> pada pilihan) untuk menyatakan pemilihan kondisi Ya/Tidak."
+            },
+            {
+              topic: "Identifikasi Simbol Flowchart",
+              visualKey: "symFlow",
+              q: "Perhatikan symbol berikut!<br>Simbol tersebut merupakan symbol...",
+              options: [
+                "Flow",
+                "Terminator",
+                "Decision",
+                "Process",
+                "Input/Output"
+              ],
+              k: encodeKey(0),
+              formula: "Simbol Garis Panah = Flow",
+              steps: "Gambar garis lurus dengan anak panah adalah simbol <strong>Flow</strong> (<i>Flow line</i>) yang menunjukkan arah aliran eksekusi langkah."
+            },
+            {
+              topic: "Identifikasi Simbol Flowchart",
+              visualKey: "symProcess",
+              q: "Perhatikan symbol berikut!<br>Simbol tersebut merupakan symbol...",
+              options: [
+                "Flow",
+                "Terminator",
+                "Decisiom",
+                "Process",
+                "Input/Output"
+              ],
+              k: encodeKey(3),
+              formula: "Simbol Persegi Panjang = Process",
+              steps: "Gambar berbentuk persegi panjang adalah simbol <strong>Process</strong> yang menyatakan kegiatan pemrosesan atau perhitungan oleh komputer."
+            },
+            {
+              topic: "Identifikasi Simbol Flowchart",
+              visualKey: "symIO",
+              q: "Perhatikan symbol berikut!<br>Simbol tersebut merupakan symbol...",
+              options: [
+                "Flow",
+                "Terminator",
+                "Decisiom",
+                "Process",
+                "Input/Output"
+              ],
+              k: encodeKey(4),
+              formula: "Simbol Jajar Genjang = Input/Output",
+              steps: "Gambar berbentuk jajar genjang miring adalah simbol <strong>Input/Output</strong> yang menyatakan proses memasukkan data atau menampilkan hasil keluaran."
             }
           ]
         }
@@ -2160,19 +2244,18 @@
         return arr;
       }
 
-      // Acak urutan berdasarkan pengelompokan bobot/hubungan soal + acak pilihan PG (A-E)
+      // Acak urutan soal dan acak susunan pilihan PG (A-E) pada setiap soal
       function prepareQuizData(groups) {
-        const shuffledGroups = shuffleArray(groups);
-
-        const flattenedQuestions = [];
-        shuffledGroups.forEach(function (grp) {
-          const groupItems = grp.shuffleWithin ? shuffleArray(grp.items) : grp.items.slice();
-          groupItems.forEach(function (item) {
-            flattenedQuestions.push(item);
+        const allItems = [];
+        groups.forEach(function (grp) {
+          grp.items.forEach(function (item) {
+            allItems.push(item);
           });
         });
 
-        return flattenedQuestions.map(function (item) {
+        const shuffledQuestions = shuffleArray(allItems);
+
+        return shuffledQuestions.map(function (item) {
           const origCorrectIdx = decodeKey(item.k);
           const pairedOptions = item.options.map(function (optText, idx) {
             return {
@@ -2187,8 +2270,7 @@
 
           return {
             topic: item.topic,
-            imgBase: item.imgBase || null,
-            imgAlt: item.imgAlt || "",
+            visualKey: item.visualKey || null,
             q: item.q,
             options: shuffledOptions.map(function (opt) { return opt.text; }),
             k: encodeKey(newCorrectIdx),
@@ -2217,9 +2299,9 @@
 
       const elQuestionBadge = document.getElementById("questionBadge");
       const elQuestionTopic = document.getElementById("questionTopic");
-      const elQuestionImageBox = document.getElementById("questionImageBox");
-      const elQuestionImageEl = document.getElementById("questionImageEl");
-      const elImageFallbackNote = document.getElementById("imageFallbackNote");
+      const elVisualBox = document.getElementById("visualBox");
+      const elVisualTitle = document.getElementById("visualTitle");
+      const elVisualBody = document.getElementById("visualBody");
       const elQuestionText = document.getElementById("questionText");
       const elOptionsList = document.getElementById("optionsList");
       const elFinishPrompt = document.getElementById("finishPrompt");
@@ -2254,30 +2336,6 @@
       const elBtnDrawerReset = document.getElementById("btnDrawerReset");
       const elBtnReviewAnswers = document.getElementById("btnReviewAnswers");
       const elBtnResetFromResult = document.getElementById("btnResetFromResult");
-
-      // Pemrosesan gambar multi-ekstensi (.png, .jpg, .jpeg)
-      function loadQuestionImage(baseName, altText) {
-        const extensions = [".png", ".jpg", ".jpeg"];
-        let extIdx = 0;
-
-        elImageFallbackNote.style.display = "none";
-        elQuestionImageEl.style.display = "block";
-        elQuestionImageEl.alt = altText || baseName;
-
-        function tryNextExt() {
-          if (extIdx >= extensions.length) {
-            elQuestionImageEl.style.display = "none";
-            elImageFallbackNote.innerHTML = `Gambar ilustrasi: <strong>${altText}</strong><br><span style="font-size:0.75rem; font-weight:400;">(Letakkan file <strong>${baseName}.png / .jpg</strong> di folder yang sama)</span>`;
-            elImageFallbackNote.style.display = "block";
-            return;
-          }
-          elQuestionImageEl.src = baseName + extensions[extIdx];
-          extIdx++;
-        }
-
-        elQuestionImageEl.onerror = tryNextExt;
-        tryNextExt();
-      }
 
       function openWelcomePopup() {
         elWelcomePopup.classList.add("open");
@@ -2438,12 +2496,13 @@
         elQuestionBadge.textContent = `Soal ${currentIndex + 1} dari ${questions.length}`;
         elQuestionTopic.textContent = item.topic;
 
-        if (item.imgBase) {
-          elQuestionImageBox.classList.add("visible");
-          loadQuestionImage(item.imgBase, item.imgAlt);
+        if (item.visualKey && visuals[item.visualKey]) {
+          elVisualTitle.textContent = visuals[item.visualKey].title;
+          elVisualBody.innerHTML = visuals[item.visualKey].svg;
+          elVisualBox.classList.add("visible");
         } else {
-          elQuestionImageBox.classList.remove("visible");
-          elQuestionImageEl.src = "";
+          elVisualBox.classList.remove("visible");
+          elVisualBody.innerHTML = "";
         }
 
         elQuestionText.innerHTML = item.q;
